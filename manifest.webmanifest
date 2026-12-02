@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/door-expo/",
   "name": "SELMEX Expo CRM",
   "short_name": "SELMEX Expo",
   "description": "Scan visiting cards, track leads and follow-ups at the Zak Doors & Windows Expo.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/door-expo/",
+  "scope": "/door-expo/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0c1650",
