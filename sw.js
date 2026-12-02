@@ -1,6 +1,7 @@
 // SELMEX Expo CRM service worker: app shell offline + fast loads.
 // Supabase / AI calls are never cached (always live data).
-const V = "selmex-expo-v23";
+const PREFIX = "selmex-expo-";
+const V = PREFIX + "v24";
 const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -11,7 +12,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())
+    caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith(PREFIX) && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())
   );
 });
 
