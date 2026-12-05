@@ -517,10 +517,9 @@ function piOpen(c,r){const it=r.items||[],m=(it[0]&&it[0]._m)||{};QC=c;QM="pi";Q
   return makePI(c,d).then(q=>{PIR={...q,fn:"Proforma_Invoice_"+(c.company_name||c.customer_name||"Customer").replace(/[^A-Za-z0-9]+/g,"_")+"_"+q.no+".pdf",sent:true,d};showPIResult()})}
 let PH=[];
 async function piHistory(c,btn){const t=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Opening…"}
-  try{const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).like("quote_no","PI-%").order("created_at",{ascending:false});if(error)throw error;PH=data||[];QC=c;
+  try{const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).like("quote_no","PI-%").order("created_at",{ascending:false}).limit(1);if(error)throw error;PH=data||[];QC=c;
     if(!PH.length){toast("No Proforma Invoice yet",1);return}
-    if(PH.length===1){await piOpen(c,PH[0]);return}
-    openSheet("📂 Proforma Invoices",`<div class="sh-b">${PH.map((r,i)=>`<div class="sc" style="--d:${Math.min(i,8)}"><div style="display:flex;justify-content:space-between;gap:10px"><h4>${esc(r.quote_no)}</h4><b style="color:var(--navy)">${money(r.total)}</b></div><div class="l"><i>🗓️</i><span>${ft(r.created_at)}</span></div><div class="l"><i>👤</i><span>${esc(r.prepared_by||"")}</span></div><div class="l"><i>📦</i><span>${(r.items||[]).map(x=>esc(x.n)+" × "+x.q).join(", ")}</span></div><div class="act"><button type="button" class="btn g" data-pv="${i}">👁️ View Proforma Invoice</button></div></div>`).join("")}</div>`,esc(c.company_name||c.customer_name||""))}
+    await piOpen(c,PH[0]);return}
   catch(e){toast("Could not open: "+(e.message||e),1)}finally{if(btn){btn.disabled=false;btn.textContent=t}}}
 document.addEventListener("click",e=>{const q=e.target.closest("[data-pv]");if(!q)return;const r=PH[+q.dataset.pv];if(r)piOpen(QC,r).catch(x=>toast("Could not open: "+(x.message||x),1))});
 document.addEventListener("click",e=>{const q=e.target.closest("[data-pi]");if(!q)return;const m=q.dataset.pi;if(m==="ed"){QM="pi";return quoteBuilder(QC,null,true)}if(!PIR)return;if(m==="dl"){dlBlob(PIR.pdf,PIR.fn);toast("PDF downloaded ✓");markPI()}});
