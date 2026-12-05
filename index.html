@@ -365,13 +365,13 @@ function qrows(){document.getElementById("qrows").innerHTML=QR.map((x,i)=>`<div 
 function qcalc(){let sub=0,gst=0;QR.forEach(x=>{const a=(+x.q||0)*(+x.r||0);sub+=a;gst+=a*(+x.g||0)/100});return{sub,gst,total:sub+gst}}
 function qtot(){const t=qcalc(),e=document.getElementById("qtot");if(e)e.innerHTML=`<div><span>Subtotal</span><b>${money(t.sub)}</b></div><div><span>GST</span><b>${money(t.gst)}</b></div><div class="gt"><span>Grand total</span><b>${money(t.total)}</b></div><small>${t.total>0?nw(t.total)+" Rupees Only":""}</small>`}
 function quoteBuilder(c,prods,keep){QC=c;const pf=qPrefs();if(!keep)QR=(prods.length?prods:[""]).map(n=>({n,q:1,u:dUnit(n),r:"",g:18}));
-  openSheet(QM==="pi"?"📄 Proforma Invoice":"🧾 Quotation",`<div class="sh-b" id="qb"><datalist id="qpl">${PRODUCTS.map(p=>`<option value="${esc(p)}">`).join("")}</datalist><div class="sc"><div class="l"><i>👤</i><span><b>${esc(c.company_name||c.customer_name||"Customer")}</b>${c.company_name&&c.customer_name?" · "+esc(c.customer_name):""}</span></div></div><div id="qrows"></div><button type="button" class="btn l w" id="qadd" style="margin:0 0 12px;min-height:46px">＋ Add item</button><div class="sc"><div class="q4"><label>Valid for (days)<input id="qdays" type="number" inputmode="numeric" value="${pf.days||15}"></label><label>Your contact (from your login)<input id="qph" readonly value="${esc(salesPh()||"Not added yet")}"></label></div></div>${QM==="pi"?`<div class="sc"><div class="q4"><label>Customer PO / Ref no. (optional)<input id="piref" value="${esc(PIX.ref||"")}"></label><label>Payment terms<select id="piterms">${PITERMS.map(u=>`<option ${u===(PIX.terms||PITERMS[0])?"selected":""}>${u}</option>`).join("")}</select></label></div></div>`:""}<div class="sc" id="qtot"></div></div><div class="qbar"><button type="button" class="btn g" data-qs="gen">${QM==="pi"?"📄 Create Proforma Invoice":"🧾 Create Quotation"}</button></div>`,esc(c.company_name||c.customer_name||""));
-  qrows();const b=$("#qb");
+  openSheet(QM==="pi"?"📄 Proforma Invoice":"🧾 Quotation",`<div class="sh-b" id="qb"><datalist id="qpl">${PRODUCTS.map(p=>`<option value="${esc(p)}">`).join("")}</datalist><div class="sc"><div class="l"><i>👤</i><span><b>${esc(c.company_name||c.customer_name||"Customer")}</b>${c.company_name&&c.customer_name?" · "+esc(c.customer_name):""}</span></div></div><div id="qrows"></div><button type="button" class="btn l w" id="qadd" style="margin:0 0 12px;min-height:46px">＋ Add item</button><div class="sc"><div class="q4"><label>Valid for (days)<input id="qdays" type="number" inputmode="numeric" value="${QM==="pi"?(PIX.days||10):(pf.days||15)}"></label><label>Your contact (from your login)<input id="qph" readonly value="${esc(salesPh()||"Not added yet")}"></label></div></div>${QM==="pi"?`<div class="sc"><label style="margin-top:0">Billing from (our office)<select id="pioff">${Object.keys(PI_OFFICES).map(u=>`<option ${u===(PIX.office||piOffice())?"selected":""}>${u}</option>`).join("")}</select></label><div class="q4"><label>Customer PO / Ref no. (optional)<input id="piref" value="${esc(PIX.ref||"")}"></label><label>Payment terms<select id="piterms">${PITERMS.map(u=>`<option ${u===(PIX.terms||PITERMS[0])?"selected":""}>${u}</option>`).join("")}</select></label><label id="piadvw" style="${PIX.terms==="Advance"?"":"display:none"}">Advance %<input id="piadv" type="number" inputmode="decimal" min="1" max="100" value="${PIX.adv||100}"></label></div></div>`:""}<div class="sc" id="qtot"></div></div><div class="qbar"><button type="button" class="btn g" data-qs="gen">${QM==="pi"?"📄 Create Proforma Invoice":"🧾 Create Quotation"}</button></div>`,esc(c.company_name||c.customer_name||""));
+  qrows();const b=$("#qb");{const ps=$("#piterms");if(ps)ps.onchange=()=>{$("#piadvw").style.display=ps.value==="Advance"?"":"none"}}
   b.addEventListener("input",e=>{const r=e.target.closest(".qi");if(!r)return;const x=QR[+r.dataset.i],t=e.target;if(t.classList.contains("qn"))x.n=t.value;else if(t.classList.contains("qq"))x.q=t.value;else if(t.classList.contains("qr"))x.r=t.value;else if(t.classList.contains("qg"))x.g=t.value;else if(t.classList.contains("qu"))x.u=t.value;r.querySelector("[data-qa]").textContent=money((+x.q||0)*(+x.r||0));qtot()});
   b.addEventListener("click",e=>{const x=e.target.closest("[data-qx]");if(x){QR.splice(+x.dataset.qx,1);qrows()}});
   $("#qadd").onclick=()=>{QR.push({n:"",q:1,u:"Roll",r:"",g:18});qrows()}}
 function readQ(){const items=QR.filter(x=>String(x.n).trim()&&+x.q>0&&+x.r>0);if(!items.length){toast("Add at least one item with quantity and rate",1);return null}
-  const d={items,days:Math.max(1,+$("#qdays").value||15),ph:salesPh() };if(QM==="pi"){const r=$("#piref"),t=$("#piterms");d.ref=r?r.value.trim():"";d.terms=t?t.value:PITERMS[0];PIX={ref:d.ref,terms:d.terms}}try{localStorage.setItem("qprefs",JSON.stringify({days:d.days}))}catch(_){}return d}
+  const d={items,days:Math.max(1,+$("#qdays").value||15),ph:salesPh() };if(QM==="pi"){const r=$("#piref"),t=$("#piterms"),o=$("#pioff"),a=$("#piadv");d.ref=r?r.value.trim():"";d.terms=t?t.value:PITERMS[0];d.office=o?o.value:piOffice();d.adv=Math.min(100,Math.max(1,+(a&&a.value)||100));PIX={ref:d.ref,terms:d.terms,office:d.office,adv:d.adv,days:d.days};try{localStorage.setItem("piOffice",d.office)}catch(_){}}if(QM!=="pi")try{localStorage.setItem("qprefs",JSON.stringify({days:d.days}))}catch(_){}return d}
 async function makeQuoteImg(c,d){
   const W=1080,P=48,NV="#14226b",GR="#1f9d55",RD="#d62027",TX="#28304a",MU="#6e7891",F='"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=2400+d.items.length*170;const x=cv.getContext("2d");
   const rr=(a,b,w,h,r,f)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();x.fillStyle=f;x.fill()};
@@ -417,16 +417,18 @@ async function markSent(){if(!QI||QI.sent)return;QI.sent=true;const c=QC,st=nz(c
   const{error}=await sb.from("expo_customers").update(o).eq("id",c.id);if(error){QI.sent=false;toast(error.message,1)}else{Object.assign(c,o);DC.delete(c.id);detail(c.id)}}
 let QH=[],QHC=null;
 async function quoteHistory(c){QHC=c;openSheet("📂 Quotations sent",'<div class="sh-b"><div class="sk"></div><div class="sk s"></div></div>',esc(c.company_name||c.customer_name||""));
-  const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).order("created_at",{ascending:false});const b=document.querySelector(".sheet .sh-b");if(!b)return;
+  const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).not("quote_no","like","PI-%").order("created_at",{ascending:false});const b=document.querySelector(".sheet .sh-b");if(!b)return;
   if(error){b.innerHTML=`<div class="sc">Could not load: ${esc(error.message)}</div>`;return}QH=data||[];
   b.innerHTML=QH.length?QH.map((r,i)=>`<div class="sc" style="--d:${Math.min(i,8)}"><div style="display:flex;justify-content:space-between;gap:10px"><h4>${esc(r.quote_no)}</h4><b style="color:var(--navy)">${money(r.total)}</b></div><div class="l"><i>🗓️</i><span>${ft(r.created_at)}</span></div><div class="l"><i>👤</i><span>${esc(r.prepared_by||"")}</span></div><div class="l"><i>📦</i><span>${(r.items||[]).map(x=>esc(x.n)+" × "+x.q).join(", ")}</span></div><div class="act"><button type="button" class="btn g" data-qv="${i}">👁️ View quotation</button></div></div>`).join(""):'<div class="sc">No quotation sent yet.</div>'}
 
 
 /* ===== Proforma Invoice (PDF) ===== */
 /* >>> FILL YOUR COMPANY BANK DETAILS HERE (only place to edit) <<< */
-const BANK={holder:"Selmex Industries Private Limited",bank:"",acc:"",ifsc:"",branch:""};
-const PI_TERMS=["Proforma Invoice is not a tax invoice. The tax invoice is issued at dispatch.","Prices are valid until the date shown above. GST is charged as applicable.","Goods are dispatched after the payment terms above are met.","Subject to Delhi jurisdiction."];
-const PITERMS=["100% Advance","50% Advance","30% Advance","On Delivery","Net 15 days","Net 30 days"];
+const BANK={holder:"Selmex Industries Pvt. Ltd.",bank:"ICICI Bank",acc:"235305001733",ifsc:"ICIC0002353",branch:"Daryaganj, Delhi"};
+const PI_OFFICES={Haryana:{name:"Selmex Industries Private Limited",addr:"GR 100, Ganpati Dham Industrial Area, Bahadurgarh, Haryana - 124507",gstin:"06ABKCS4227R1ZO",pan:"ABKCS4227R",state:"Haryana"},Delhi:{name:"Selmex Industries Private Limited",addr:"T - 2312, Faiz Road, Karol Bagh, New Delhi - 110005",gstin:"07ABKCS4227R1ZM",pan:"ABKCS4227R",state:"Delhi"}};
+const PI_TERMS=["Proforma Invoice is not a tax invoice. The tax invoice is issued at dispatch.","Prices are valid until the date shown above. GST is charged as applicable.","Goods are dispatched after the payment terms above are met."];
+const PITERMS=["As per discussed with sales person","After billing","Advance"];
+const piOffice=()=>{try{return localStorage.getItem("piOffice")||"Haryana"}catch(_){return"Haryana"}};
 let QM="q",PIX={},PIR=null;
 function buildPdf(jp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=s=>{const b=typeof s==="string"?enc.encode(s):s;parts.push(b);len+=b.length};
   const obj=(n,body)=>{offs[n]=len;put(n+" 0 obj\n"+body+"\nendobj\n")};put("%PDF-1.4\n");
@@ -438,8 +440,9 @@ function buildPdf(jp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;con
   const total=3+N*3,xr=len;put(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let i=1;i<total;i++)put(String(offs[i]).padStart(10,"0")+" 00000 n \n");
   put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})}
 async function makePI(c,d){
+  const O=PI_OFFICES[d.office]||PI_OFFICES.Haryana,TERMS=[...PI_TERMS,"Subject to "+O.state+" jurisdiction."],PT=d.terms==="Advance"?"Advance "+(d.adv||100)+"%":(d.terms||PITERMS[0]);
   const W=1240,H=1754,S=1654/W,P=60,FT=106,NV="#14226b",GR="#1f9d55",RD="#d62027",TX="#28304a",MU="#6e7891",LN="#e3e8f2",F='"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',cvs=[];let x,y;
-  const now=new Date(),no="PI-"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+Math.floor(1000+Math.random()*9000),valid=new Date(now.getTime()+d.days*864e5);
+  const now=d.date?new Date(d.date):new Date(),no=d.no||"PI-"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+Math.floor(1000+Math.random()*9000),valid=new Date(now.getTime()+d.days*864e5);
   const dm=z=>z.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}),n2=v=>(+v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const rr=(a,b,w,h,r,f,s)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.lineWidth=2;x.stroke()}};
   const T=(t,a,b,sz,w,col,al)=>{x.font=`${w} ${sz}px ${F}`;x.fillStyle=col;x.textAlign=al||"left";x.fillText(t,a,b)};
@@ -450,16 +453,16 @@ async function makePI(c,d){
   const bar=(yy,hh)=>{const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,NV);g.addColorStop(.7,GR);g.addColorStop(1,GR);x.fillStyle=g;x.fillRect(0,yy,W-260,hh);x.fillStyle=RD;x.fillRect(W-260,yy,260,hh)};
   const newPage=first=>{const cv=document.createElement("canvas");cv.width=Math.round(W*S);cv.height=Math.round(H*S);x=cv.getContext("2d");x.scale(S,S);x.fillStyle="#fff";x.fillRect(0,0,W,H);cvs.push(cv);
     x.fillStyle=NV;x.fillRect(0,H-64,W,64);T("Thank you for your business   ·   Computer-generated Proforma Invoice",W/2,H-24,20,"600","#fff","center");bar(H-72,8);
-    if(first){logo(118);T("PROFORMA INVOICE",W-P,98,52,"800",NV,"right");T("Selmex Industries Private Limited",W-P,138,23,"600",MU,"right");bar(190,8);y=222}
+    if(first){logo(118);T("PROFORMA INVOICE",W-P,98,52,"800",NV,"right");T(O.name,W-P,138,23,"600",MU,"right");bar(190,8);y=222}
     else{logo(70);T("PROFORMA INVOICE",W-P,64,34,"800",NV,"right");T(no+"  (continued)",W-P,98,21,"600",MU,"right");bar(118,6);y=150}};
   const th=()=>{rr(P,y,W-2*P,58,12,NV);[["#",P+20,"left"],["DESCRIPTION",P+66,"left"],["QTY",672,"right"],["UNIT",692,"left"],["RATE",880,"right"],["GST",962,"right"],["AMOUNT",W-P-20,"right"]].forEach(([t,a,al])=>T(t,a,y+37,19,"700","#fff",al));y+=58};
   newPage(true);
   /* info strip */
-  const cells=[["PI NUMBER",no],["PI DATE",dm(now)],["VALID UNTIL",dm(valid)],["PAYMENT TERMS",d.terms||PITERMS[0]]],cw=(W-2*P)/4;rr(P,y,W-2*P,92,18,"#f3f6fb");
-  cells.forEach(([l,v],i)=>{const cx=P+i*cw+26;if(i){x.fillStyle=LN;x.fillRect(P+i*cw,y+18,2,56)}T(l,cx,y+34,15,"700",MU);T(v,cx,y+70,fit(v,25,"700",cw-44),"700",NV)});y+=92+26;
+  const cells=[["PI NUMBER",no],["PI DATE",dm(now)],["VALID UNTIL",dm(valid)],["PAYMENT TERMS",PT]],cw=(W-2*P)/4;rr(P,y,W-2*P,92,18,"#f3f6fb");
+  cells.forEach(([l,v],i)=>{const cx=P+i*cw+26;if(i){x.fillStyle=LN;x.fillRect(P+i*cw,y+18,2,56)}T(l,cx,y+34,15,"700",MU);x.font="700 25px "+F;if(x.measureText(v).width>cw-44){wrap(v,20,"700",cw-44).slice(0,2).forEach((t,k)=>T(t,cx,y+60+k*23,20,"700",NV))}else T(v,cx,y+70,25,"700",NV)});y+=92+26;
   /* parties */
   const pos=c.state||c.city||"",L1=[[c.company_name||c.customer_name||"Customer",1],[c.company_name&&c.customer_name?"Attn: "+c.customer_name:"",0],[[c.address,c.city,c.state].filter(Boolean).join(", "),0],[c.mobile?"Mobile: "+((n=>n.length===12&&n.startsWith("91")?"+91 "+n.slice(2,7)+" "+n.slice(7):n)(waNum(c))||c.mobile):"",0],[c.email||"",0],[d.ref?"Your PO / Ref: "+d.ref:"",0]].filter(r=>r[0]),
-    L2=[["Selmex Industries Private Limited",1],["T - 2312, Faiz Road, Karol Bagh, New Delhi - 110005",0],["GSTIN: 07ABKCS4227R1ZM",0],["Prepared by: "+(d.by||me.full_name||"Sales Team"),0],[d.ph?"Contact: "+d.ph:"",0]].filter(r=>r[0]);
+    L2=[[O.name,1],[O.addr,0],["GSTIN: "+O.gstin,0],["Prepared by: "+(d.by||me.full_name||"Sales Team"),0],[d.ph?"Contact: "+d.ph:"",0]].filter(r=>r[0]);
   const prep=L=>L.flatMap(([t,b])=>wrap(t,b?27:22,b?"700":"400",470).map(s=>({s,b}))),A=prep(L1),B=prep(L2),lh=r=>r.b?38:31,cwid=(W-2*P-28)/2,hh=Math.max(A.reduce((n,r)=>n+lh(r),0),B.reduce((n,r)=>n+lh(r),0))+74;
   const card=(a,title,R)=>{rr(a,y,cwid,hh,18,"#fff",LN);x.fillStyle=GR;x.fillRect(a,y+20,6,hh-40);T(title,a+30,y+38,16,"700",MU);let yy=y+76;R.forEach(r=>{T(r.s,a+30,yy,r.b?27:22,r.b?"700":"400",r.b?NV:TX);yy+=lh(r)})};
   card(P,"BILL TO",A);card(P+cwid+28,"FROM",B);y+=hh+28;th();
@@ -469,8 +472,8 @@ async function makePI(c,d){
     const a=it.q*it.r,gg=a*(+it.g||0)/100;sub+=a;gst+=gg;if(i%2===0){x.fillStyle="#f7f9fd";x.fillRect(P,y,W-2*P,rh)}
     const b0=y+(rh-D.length*32)/2+23;T(String(i+1),P+20,b0,23,"600",MU);D.forEach((l,k)=>T(l,P+66,b0+k*32,24,"600",TX));T(String(+it.q),672,b0,24,"500",TX,"right");T(it.u,692,b0,22,"500",MU);T(n2(it.r),880,b0,24,"500",TX,"right");T((+it.g||0)+"%",962,b0,22,"500",MU,"right");T(n2(a),W-P-20,b0,24,"700",NV,"right");
     x.fillStyle=LN;x.fillRect(P,y+rh-2,W-2*P,2);y+=rh});
-  const Tt=sub+gst,st=String(c.state||"").trim(),lines=!st||gst===0?[["GST",gst]]:/delhi/i.test(st)?[["CGST",gst/2],["SGST",gst/2]]:[["IGST",gst]];
-  const wordsL=wrap(nw(Tt)+" Rupees Only",23,"500",560),bw=600,bh=238,AH=Math.max(36+wordsL.length*32+26+bh,8+50*(1+lines.length)+104+10),TCL=PI_TERMS.flatMap((t,i)=>wrap((i+1)+".  "+t,18,"400",W-2*P-420)),TH=Math.max(56+TCL.length*28,170);
+  const Tt=sub+gst,st=String(c.state||"").trim(),lines=!st||gst===0?[["GST",gst]]:new RegExp(O.state,"i").test(st)?[["CGST",gst/2],["SGST",gst/2]]:[["IGST",gst]];
+  const wordsL=wrap(nw(Tt)+" Rupees Only",23,"500",560),bw=600,bh=238,AH=Math.max(36+wordsL.length*32+26+bh,8+50*(1+lines.length)+104+10),TCL=TERMS.flatMap((t,i)=>wrap((i+1)+".  "+t,18,"400",W-2*P-10)),TH=56+TCL.length*28;
   if(y+28+AH+26+TH>H-FT){newPage(false)}else y+=28;
   const top=y,x0=W-P-470;
   T("AMOUNT IN WORDS",P,y+16,15,"700",MU);wordsL.forEach((l,k)=>T(l,P,y+50+k*32,23,"500",TX));const by=y+36+wordsL.length*32+26;
@@ -481,7 +484,6 @@ async function makePI(c,d){
   const g=x.createLinearGradient(x0,0,x0+470,0);g.addColorStop(0,NV);g.addColorStop(1,"#1f5a8a");rr(x0,ty+4,470,104,20,g);T("GRAND TOTAL",x0+28,ty+46,17,"700","#cfe0ff");T("₹"+n2(Tt),W-P-28,ty+88,40,"800","#fff","right");
   y=top+AH+26;
   x.fillStyle=GR;x.fillRect(P,y,6,24);T("TERMS & CONDITIONS",P+20,y+20,16,"700",MU);TCL.forEach((l,k)=>T(l,P,y+60+k*28,18,"400",TX));
-  T("For Selmex Industries Private Limited",W-P,y+22,21,"700",TX,"right");x.fillStyle=MU;x.fillRect(W-P-340,y+124,340,2);T("Authorised Signatory",W-P,y+156,19,"500",MU,"right");
   cvs.forEach((cv,i)=>{x=cv.getContext("2d");T("Page "+(i+1)+" of "+cvs.length,W-P,H-84,16,"500",MU,"right")});
   const jp=[],prev=[];for(const cv of cvs){const bl=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92));jp.push({b:new Uint8Array(await bl.arrayBuffer()),w:cv.width,h:cv.height});prev.push(URL.createObjectURL(bl))}
   return{pdf:buildPdf(jp),prev,no,total:Tt,cvs}}
@@ -490,8 +492,21 @@ async function genPI(){const c=QC,d=readQ();if(!d)return;const b=document.queryS
     if(!BANK.acc)toast("Bank details are not added in the app yet. The PDF has a blank bank box.",1);showPIResult()}
   catch(e){toast("Could not create the Proforma Invoice: "+(e.message||e),1);b.disabled=false;b.textContent=old}}
 function showPIResult(){const c=QC;openSheet("✅ Proforma Invoice ready",`<div class="sh-b"><div class="qimg">${PIR.prev.map(u=>`<img src="${u}" alt="Proforma Invoice">`).join("")}</div><div class="sc"><div class="l"><i>⬇️</i><span>Tap <b>Download PDF</b>. The file is saved on this device as <b>${esc(PIR.fn)}</b>.</span></div></div></div><div class="qbar"><button type="button" class="btn g" data-pi="dl">⬇️ Download PDF</button><button type="button" class="btn l" data-pi="ed">✏️ Edit</button></div>`,esc(c.company_name||c.customer_name||""))}
-async function markPI(){if(!PIR||PIR.sent)return;PIR.sent=true;const c=QC,{data:c2}=await sb.from("expo_customers").select("remarks").eq("id",c.id).single(),o={remarks:((c2&&c2.remarks)||"")+(c2&&c2.remarks?"\n":"")+`[${fd(new Date())} · Proforma Invoice] ${PIR.no} · ${money(PIR.total)}`};
-  const{error}=await sb.from("expo_customers").update(o).eq("id",c.id);if(error){PIR.sent=false;toast(error.message,1)}else{c.remarks=o.remarks;DC.delete(c.id);if(window.__cur===c.id)detail(c.id)}}
+async function markPI(){if(!PIR||PIR.sent)return;PIR.sent=true;const c=QC,d=PIR.d,it=d.items.map((x,i)=>({n:x.n,q:+x.q,u:x.u,r:+x.r,g:+x.g||0,...(i?{}:{_m:{office:d.office,terms:d.terms,adv:d.adv,ref:d.ref||""}})})),sub=it.reduce((a,x)=>a+x.q*x.r,0);
+  const h=await sb.from("expo_quotations").insert({customer_id:c.id,quote_no:PIR.no,items:it,subtotal:sub,gst:PIR.total-sub,total:PIR.total,valid_days:d.days,prepared_by:me.full_name,prepared_phone:d.ph||null});if(h.error)toast("Proforma Invoice history not saved: "+h.error.message,1);
+  const{data:c2}=await sb.from("expo_customers").select("remarks").eq("id",c.id).single(),o={remarks:((c2&&c2.remarks)||"")+(c2&&c2.remarks?"\n":"")+`[${fd(new Date())} · Proforma Invoice] ${PIR.no} · ${money(PIR.total)}`};
+  const{error}=await sb.from("expo_customers").update(o).eq("id",c.id);if(error){toast(error.message,1)}else{c.remarks=o.remarks;DC.delete(c.id);if(window.__cur===c.id)detail(c.id)}}
+function piOpen(c,r){const it=r.items||[],m=(it[0]&&it[0]._m)||{};QC=c;QM="pi";QR=it.map(x=>({n:x.n,q:x.q,u:x.u,r:x.r,g:x.g}));PIX={ref:m.ref||"",terms:m.terms||PITERMS[0],office:m.office||"Haryana",adv:m.adv||100,days:r.valid_days};
+  const d={items:QR.map(x=>({...x})),days:r.valid_days||10,ph:r.prepared_phone||"",by:r.prepared_by,no:r.quote_no,date:r.created_at,ref:PIX.ref,terms:PIX.terms,office:PIX.office,adv:PIX.adv};
+  return makePI(c,d).then(q=>{PIR={...q,fn:"Proforma_Invoice_"+(c.company_name||c.customer_name||"Customer").replace(/[^A-Za-z0-9]+/g,"_")+"_"+q.no+".pdf",sent:true,d};showPIResult()})}
+let PH=[];
+async function piHistory(c,btn){const t=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Opening…"}
+  try{const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).like("quote_no","PI-%").order("created_at",{ascending:false});if(error)throw error;PH=data||[];QC=c;
+    if(!PH.length){toast("No Proforma Invoice yet",1);return}
+    if(PH.length===1){await piOpen(c,PH[0]);return}
+    openSheet("📂 Proforma Invoices",`<div class="sh-b">${PH.map((r,i)=>`<div class="sc" style="--d:${Math.min(i,8)}"><div style="display:flex;justify-content:space-between;gap:10px"><h4>${esc(r.quote_no)}</h4><b style="color:var(--navy)">${money(r.total)}</b></div><div class="l"><i>🗓️</i><span>${ft(r.created_at)}</span></div><div class="l"><i>👤</i><span>${esc(r.prepared_by||"")}</span></div><div class="l"><i>📦</i><span>${(r.items||[]).map(x=>esc(x.n)+" × "+x.q).join(", ")}</span></div><div class="act"><button type="button" class="btn g" data-pv="${i}">👁️ View Proforma Invoice</button></div></div>`).join("")}</div>`,esc(c.company_name||c.customer_name||""))}
+  catch(e){toast("Could not open: "+(e.message||e),1)}finally{if(btn){btn.disabled=false;btn.textContent=t}}}
+document.addEventListener("click",e=>{const q=e.target.closest("[data-pv]");if(!q)return;const r=PH[+q.dataset.pv];if(r)piOpen(QC,r).catch(x=>toast("Could not open: "+(x.message||x),1))});
 document.addEventListener("click",e=>{const q=e.target.closest("[data-pi]");if(!q)return;const m=q.dataset.pi;if(m==="ed"){QM="pi";return quoteBuilder(QC,null,true)}if(!PIR)return;if(m==="dl"){dlBlob(PIR.pdf,PIR.fn);toast("PDF downloaded ✓");markPI()}});
 
 /* ===== Sample request ===== */
@@ -499,7 +514,7 @@ const fmtPh=n=>{n=String(n||"").replace(/\D/g,"");return n.length===12&&n.starts
 const sampleTo=()=>"918307893824";
 function sampleText(c,pr,note){return `🧪 *SAMPLE REQUEST*\nRequested by: *${me.full_name}*${salesPh()?" ("+salesPh()+")":""}\nDate: ${ft(new Date())}\n\n*Customer:* ${c.customer_name||"-"}${c.designation?" ("+c.designation+")":""}\n*Company:* ${c.company_name||"-"}\n*Mobile:* ${fmtPh(waNum(c)||c.mobile)||"-"}${c.email?"\n*Email:* "+c.email:""}\n*Address:* ${[c.address,c.city,c.state].filter(Boolean).join(", ")||"-"}\n\n*Products:*\n${pr.length?pr.map((p,i)=>(i+1)+". "+p).join("\n"):"-"}${note?"\n\n*Note:* "+note:""}`}
 async function quoteLatest(c,btn){const t=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Opening…"}
-  try{const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).order("created_at",{ascending:false}).limit(1);if(error)throw error;const r=(data||[])[0];if(!r){toast("No quotation sent yet",1);return}
+  try{const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).not("quote_no","like","PI-%").order("created_at",{ascending:false}).limit(1);if(error)throw error;const r=(data||[])[0];if(!r){toast("No quotation sent yet",1);return}
     const q=await makeQuoteImg(c,{items:r.items,days:r.valid_days,ph:r.prepared_phone||"",by:r.prepared_by,no:r.quote_no,date:r.created_at});QC=c;const fn="Quotation_"+(c.company_name||c.customer_name||"Customer").replace(/[^A-Za-z0-9]+/g,"_")+"_"+q.no+".png";
     QI={...q,fn,msg:quoteMsg(c,q.no,q.total,r.valid_days,r.prepared_by||me.full_name,r.prepared_phone||""),num:waNum(c),url:URL.createObjectURL(q.blob),sent:true,d:null};showQuoteResult()}
   catch(err){toast("Could not open: "+(err.message||err),1)}
@@ -640,7 +655,7 @@ async function renderDetail(id,c,p){window.__dirty=false;const wa=waNum(c),idx=S
   M(`<button class="btn l" onclick="backFromDetail()" style="margin:0 0 10px">‹ Back</button>
   <div class="dg"><div><div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="av">${esc((c.company_name||c.customer_name||"?").charAt(0).toUpperCase())}</div><div class="mid"><b style="font-size:19px">${esc(c.company_name||c.customer_name||"Customer")}</b><small>${c.company_name?"👤 "+esc(c.customer_name||"")+(c.city?" · ":""):""}${c.city?"📍 "+esc(c.city):""}</small>${c.expo_salespeople?`<small class="by">👤 Collected by ${esc(c.expo_salespeople.full_name)}</small>`:""}</div>${pill(c.lead_status)}</div>
   ${c.created_at?`<div class="dts">🗓️ Entered <b>${ft(c.created_at)}</b>${upd(c)?`<br>✏️ Last updated <b>${ft(c.updated_at)}</b>`:""}</div>`:""}
-  <div class="acts">${c.mobile?`<a class="btn g" href="tel:${esc(c.mobile)}">📞 Call</a>`:""}${wa?`<a class="btn" href="${waLink(c)}" target="_blank" rel="noopener" style="background:#25a244">💬 WhatsApp</a>`:""}</div><button class="btn r w" id="qtb" style="margin-top:10px">🧾 Create Quotation</button><button class="btn l w hide" id="qhb" style="margin-top:8px">📂 See sent quotation</button><button class="btn l w" id="smb" style="margin-top:8px">🧪 Request Sample</button><button class="btn l w" id="pib" style="margin-top:8px">📄 Generate Proforma Invoice (PDF)</button></div>
+  <div class="acts">${c.mobile?`<a class="btn g" href="tel:${esc(c.mobile)}">📞 Call</a>`:""}${wa?`<a class="btn" href="${waLink(c)}" target="_blank" rel="noopener" style="background:#25a244">💬 WhatsApp</a>`:""}</div><button class="btn r w" id="qtb" style="margin-top:10px">🧾 Create Quotation</button><button class="btn l w hide" id="qhb" style="margin-top:8px">📂 See sent quotation</button><button class="btn l w" id="smb" style="margin-top:8px">🧪 Request Sample</button><button class="btn l w" id="pib" style="margin-top:8px">📄 Generate Proforma Invoice (PDF)</button><button class="btn l w hide" id="pvb" style="margin-top:8px">📂 See sent Proforma Invoice</button></div>
   <div class="card"><h3>🔄 Update progress</h3><div class="steps">${STAGES.map(([v,l],i)=>`<button type="button" class="step ${v===nz(c.lead_status)?"on":i<idx&&idx<5?"done":""}" data-v="${v}">${l}</button>`).join("")}</div>
   ${nx?`<button class="btn r w" id="nxt">Move to ${nx[1]} →</button>`:""}
   <label>Next follow-up date</label><input type="date" id="nfd" value="${c.next_followup_date||""}"><label>Update note</label><textarea id="nnt" rows="2" placeholder="e.g. Quotation sent on WhatsApp, sample couriered…"></textarea>${mic("#nnt")}<button class="btn g w" id="upb">💾 Save changes</button></div></div>
@@ -657,9 +672,10 @@ async function renderDetail(id,c,p){window.__dirty=false;const wa=waNum(c),idx=S
   const lock=async(b,fn)=>{b.disabled=true;await fn();b.disabled=false};
   document.querySelectorAll(".step").forEach(b=>b.onclick=async()=>{const v=b.dataset.v;if(v===nz(c.lead_status)&&v===sel)return;const prev=sel,all=document.querySelectorAll(".step");setSel(v);all.forEach(x=>x.disabled=true);const ok=await saveAll(true);if(ok){toast("Progress updated ✓  "+(LBL[v]||v));detail(id)}else{setSel(prev);all.forEach(x=>x.disabled=false)}});
   $("#upb").onclick=e=>lock(e.currentTarget,()=>saveAll());$("#sv").onclick=e=>lock(e.currentTarget,()=>saveAll());if(nx)$("#nxt").onclick=e=>lock(e.currentTarget,()=>{setSel(nx[0]);return saveAll()});
-  sb.from("expo_quotations").select("id",{count:"exact",head:true}).eq("customer_id",id).then(r=>{if(!r.error&&r.count>0){const b=$("#qhb");if(b){b.classList.remove("hide");b.textContent="📂 See sent quotation";b.onclick=e=>quoteLatest(c,e.currentTarget)}}});
+  sb.from("expo_quotations").select("id",{count:"exact",head:true}).eq("customer_id",id).not("quote_no","like","PI-%").then(r=>{if(!r.error&&r.count>0){const b=$("#qhb");if(b){b.classList.remove("hide");b.textContent="📂 See sent quotation";b.onclick=e=>quoteLatest(c,e.currentTarget)}}});
+  sb.from("expo_quotations").select("id",{count:"exact",head:true}).eq("customer_id",id).like("quote_no","PI-%").then(r=>{if(!r.error&&r.count>0){const b=$("#pvb");if(b){b.classList.remove("hide");b.onclick=e=>piHistory(c,e.currentTarget)}}});
   $("#pib").onclick=async e=>{const b=e.currentTarget,t=b.textContent;b.disabled=true;b.textContent="Preparing…";const ok=await saveAll(true);
-    if(ok){const{data:c2}=await sb.from("expo_customers").select("*,expo_salespeople(full_name)").eq("id",id).single();QM="pi";PIX={};quoteBuilder(c2||c,prods())}
+    if(ok){const{data:c2}=await sb.from("expo_customers").select("*,expo_salespeople(full_name)").eq("id",id).single();QM="pi";PIX={office:piOffice()};quoteBuilder(c2||c,prods())}
     b.disabled=false;b.textContent=t};
   $("#smb").onclick=async e=>{const b=e.currentTarget,pr=prods(),text=sampleText({...c,...read()},pr,""),wa="https://api.whatsapp.com/send?phone="+sampleTo()+"&text="+encodeURIComponent(text);
     window.open(wa,"_blank");b.disabled=true;toast("WhatsApp opened. Press Send ✓");
