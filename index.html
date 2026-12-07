@@ -325,6 +325,7 @@ function anim(){document.querySelectorAll("#m .item").forEach((e,i)=>{if(i<12){e
 
 let RL=[],RD=[];
 const rotBlob=(b,d)=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{const c=document.createElement("canvas"),q=((d%360)+360)%180;c.width=q?i.height:i.width;c.height=q?i.width:i.height;const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(d*Math.PI/180);x.drawImage(i,-i.width/2,-i.height/2);c.toBlob(r,"image/jpeg",.85)};i.src=u});
+const cardBlob=(b,d)=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{const a=d||0,q=(((a%360)+360)%180),w=i.width,h=i.height,k=Math.min(1,1200/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round((q?h:w)*k);c.height=Math.round((q?w:h)*k);const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(a*Math.PI/180);x.drawImage(i,-w*k/2,-h*k/2,w*k,h*k);c.toBlob(r,"image/jpeg",.72);URL.revokeObjectURL(u)};i.onerror=()=>{URL.revokeObjectURL(u);r(b)};i.src=u});
 document.addEventListener("click",async e=>{
   const z=e.target.closest(".thumbs img,.tile>img");if(z){const v=document.createElement("div");v.className="zoomv";v.innerHTML=`<img src="${z.src}">`;v.onclick=()=>v.remove();document.body.appendChild(v);return}
   const a=e.target.closest("[data-rot]");if(a){const w=a.closest(".th"),i=+w.dataset.i;RD[i]=(((RD[i]||0)+ +a.dataset.rot)%360+360)%360;w.querySelector("img").src=await rotUrl(RL[i].url,RD[i]);return}
@@ -616,6 +617,9 @@ async function verify(){ext.industry=normInd(ext.industry)||null;
   $("#sv").onclick=async()=>{const v=read(),bt=$("#sv");if(!needCo(v))return;bt.disabled=true;const P={};
     const{data,error}=await sb.from("expo_customers").insert({...v,card_image_path:null,card_back_path:null}).select("id").single();
     if(error){toast(error.message,1);bt.disabled=false;return}
+    try{for(const[col,nm,im,rd]of[["card_image_path","front",RL[0],RD[0]],["card_back_path","back",RL[1],RD[1]]]){if(!im)continue;const path=`${me.id}/${data.id}/${nm}.jpg`,up=await sb.storage.from("expo-cards").upload(path,await cardBlob(im.blob,rd),{contentType:"image/jpeg",upsert:true});if(up.error)throw up.error;P[col]=path}
+      if(Object.keys(P).length){const u2=await sb.from("expo_customers").update(P).eq("id",data.id);if(u2.error)throw u2.error}}
+    catch(e){toast("Customer saved, but the card photo could not be uploaded: "+(e.message||e),1)}
     const p=prods();if(p.length)await sb.from("expo_customer_products").insert(p.map(x=>({customer_id:data.id,product:x})));
     if(v.next_followup_date)await sb.from("expo_followups").insert({customer_id:data.id,due_date:v.next_followup_date,note:v.remarks});
     toast("Saved ✓ Customer added");go(isAdm()?"all":"cus")}}
