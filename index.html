@@ -1038,34 +1038,77 @@ input:focus,select:focus,textarea:focus{box-shadow:inset 0 1px 2px rgba(0,0,0,.1
 /* Apple-style press animation on every glass panel (spring back) */
 .card,.stat,.lbc,.item,.xs-top,.btn,.call,.chips span,.step,.xbtn{will-change:auto}
 .stat:active,.lbc:active,.item.cr:active{transform:scale(.975)!important;transition:transform .12s ease-out!important}
+/* ================================================================
+   v14 PREMIUM SMOOTHNESS: lighter scrolling, instant press, spring release
+   ================================================================ */
+/* blur only on the bars and pop-ups; cards keep the same glass look without the costly blur, so scrolling stays smooth */
+.card,.stat,.mxbox,.lbc,.sc,.vcard,.vlive,.btn.l,.chips span,.step,.mini{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top,.top.sm{transition:none!important}
+.top.sm{padding-top:calc(8px + env(safe-area-inset-top))!important;padding-bottom:8px!important}
+@media(min-width:1024px){.top.sm{padding-left:24px!important;padding-right:24px!important}}
+/* page switching: old page dims softly while the next one loads, then fades in */
+#m.ld{opacity:.55;transition:opacity .18s ease;pointer-events:none}
+main{animation:pgIn14 .36s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes pgIn14{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+/* press: instant shrink on touch, springy return on release */
+:is(.btn,.item.cr,.stat,.lbc,.call,.step,.chips label span,.nav button,.xs-top,.mxt,.mini,.xbtn,.rk,.sh-x,.exbar button,.exr,.tb button,.mic,.qx){transition-property:transform,background-color,border-color,color,opacity,box-shadow,filter!important;transition-duration:.55s,.25s,.25s,.2s,.25s,.25s,.2s!important;transition-timing-function:cubic-bezier(.3,1.45,.45,1),ease,ease,ease,ease,ease,ease!important;-webkit-user-select:none;user-select:none}
+.prs{transition-duration:.09s,.25s,.25s,.2s,.25s,.25s,.2s!important;transition-timing-function:cubic-bezier(.2,.8,.2,1)!important}
+.btn.prs,.mini.prs,.xbtn.prs,.exbar button.prs,.exr.prs,.tb button.prs,.mic.prs{transform:scale(.955)!important;filter:brightness(.94)}
+.item.cr.prs,.lbc.prs,.stat.prs,.rk.prs{transform:scale(.978)!important}
+.call.prs,.sh-x.prs,.qx.prs{transform:scale(.88)!important}
+.step.prs{transform:scale(.94)!important}
+.chips label.prs span{transform:scale(.93)!important}
+.xs-top.prs,.mxt.prs{transform:scale(.985)!important}
+.nav button.prs{transform:scale(.9)!important}
+@media(min-width:1024px){.nav button.prs{transform:scale(.96)!important}}
+.dnav.dl.prs,.dnav.dr.prs{transform:translateY(-50%) scale(.9)!important}
+/* switching: tab icon pops, switch knob squishes then springs */
+.nav button.pop i{animation:tabPop .5s cubic-bezier(.3,1.5,.45,1)}
+@keyframes tabPop{0%{scale:.78}55%{scale:1.14}100%{scale:1}}
+.xs-top.prs .xs-sw i{width:44px!important}
+.mxt.prs .mxs i{width:30px!important}
+.step.on,.chips input:checked+span{transition-duration:.55s,.3s,.3s,.2s,.25s,.25s,.2s!important}
+#exc{transition:transform .5s cubic-bezier(.3,1.5,.45,1)}
+/* lists: render off-screen cards lazily for smooth long scrolling */
+.lbc{content-visibility:auto;contain-intrinsic-size:auto 120px}
+@media(prefers-reduced-motion:reduce){main{animation:none!important}.nav button.pop i{animation:none}}
+
+/* ================================================================
+   v15 PERFORMANCE: same look, much less work for the phone
+   ================================================================ */
+.rv{opacity:1!important;transform:none!important}
+.hero2,.xs,.sc,.vcard,.vlive{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hero2{background:linear-gradient(135deg,#454b5f,#353841)!important}
+.top{-webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important;background:rgba(48,51,59,.72)!important}
+.nav{-webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important;background:rgba(62,66,76,.72)!important}
+.sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,#43464f,#373a42)!important}
+.sheet-bg{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;background:rgba(20,22,27,.45)!important}
+.qbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#373a42!important}
+#toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(70,74,84,.97)!important}
+.btn.prs,.mini.prs,.xbtn.prs,.exbar button.prs,.exr.prs,.tb button.prs,.mic.prs{filter:none!important}
+.item.cr,.stat,.lbc,.rk,.chips label,.mxt,.xs-top,.step,.call,.nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav::before{transition:transform .5s cubic-bezier(.3,1.35,.45,1)!important;will-change:transform}
+.card,.stat,.lbc,.item,.sc{animation-duration:.32s!important}
 </style></head><body>
 <header class="top"><img id="lg" alt="SELMEX"><div class="who hide" id="who"></div><button class="xbtn hide" id="inst" title="Install app" onclick="installApp()">📲</button><button class="xbtn hide" id="lo" title="Sign out" aria-label="Sign out"><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></button></header>
 <main id="m"><div class="sp"></div></main><nav class="nav hide" id="nav"></nav><div id="toast"></div>
 <script>/* ===== v9 motion: scroll reveal, tap glow, header shrink (looks only) ===== */
 (()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const io="IntersectionObserver" in window&&!RM?new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty("--rd",(k++%6)*55+"ms");e.target.classList.add("rvin");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.05}):null;
+const io=false?new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty("--rd",(k++%6)*55+"ms");e.target.classList.add("rvin");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.05}):null;
 const SEL=".item.cr,.lbc,.card,.stat,.sc,.qi";
 function prep(root){if(!io||root.nodeType!==1)return;const list=root.matches&&root.matches(SEL)?[root]:[];root.querySelectorAll&&list.push(...root.querySelectorAll(SEL));
   const H=innerHeight;list.forEach(el=>{if(el.classList.contains("rv")||el.closest(".sheet"))return;const r=el.getBoundingClientRect();if(r.top>H*0.92){el.classList.add("rv");io.observe(el)}})}
 const mo=new MutationObserver(ms=>{requestAnimationFrame(()=>ms.forEach(m=>m.addedNodes.forEach(prep)))});
-const start=()=>{mo.observe(document.body,{childList:true,subtree:true})};
+const start=()=>{};
 if(document.body)start();else addEventListener("DOMContentLoaded",start);
-document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty("--px",(e.clientX-r.left)+"px");b.style.setProperty("--py",(e.clientY-r.top)+"px");b.classList.add("tap");setTimeout(()=>b.classList.remove("tap"),60)},{passive:true});
-let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const t=document.querySelector(".top");if(t)t.classList.toggle("sm",scrollY>24);tk=false})},{passive:true});
+
+
 })();
 </script>
 <script>/* ===== v10 motion: living background, glass light on touch, liquid tab bar, swipe-down sheets ===== */
 (()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const addBg=()=>{if(document.querySelector(".bgfx"))return;const d=document.createElement("div");d.className="bgfx";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i><i></i><i></i><i></i>";document.body.prepend(d)};
 if(document.body)addBg();else addEventListener("DOMContentLoaded",addBg);
-/* glass highlight follows the finger */
-const GL=".card,.item,.stat,.lbc,.sc,.qi,.xs,.mxbox,.vcard,.dts";let cur=null;
-const setP=(el,e)=>{const r=el.getBoundingClientRect();el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");el.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%")};
-document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(GL);if(!el||el.closest(".sheet"))return;cur=el;setP(el,e);el.classList.add("pressing")},{passive:true});
-const up=()=>{if(cur){const c=cur;setTimeout(()=>c.classList.remove("pressing"),90);cur=null}};
-["pointerup","pointercancel","pointerleave"].forEach(t=>document.addEventListener(t,up,{passive:true}));
-addEventListener("scroll",up,{passive:true});
-if(matchMedia("(hover:hover)").matches){let raf=0;document.addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const el=e.target.closest&&e.target.closest(GL);if(el)setP(el,e)})},{passive:true})}
 /* liquid stretch on the tab bar pill */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".nav button");if(!b||b.classList.contains("fab")||RM)return;const n=b.closest(".nav");n.classList.remove("mv");void n.offsetWidth;n.classList.add("mv");setTimeout(()=>n.classList.remove("mv"),650)});
 /* swipe down on a sheet header to close it (like iOS) */
@@ -1074,6 +1117,23 @@ document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.c
 document.addEventListener("pointermove",e=>{if(!sh)return;dy=Math.max(0,e.clientY-y0);const r=dy<0?dy/3:dy;sh.style.transform=`translate3d(0,${r}px,0)`},{passive:true});
 const end=()=>{if(!sh)return;const s=sh;sh=null;s.classList.remove("drag");const v=dy/Math.max(1,Date.now()-t0);if(dy>110||v>.6){s.classList.add("snap");s.style.transform="translate3d(0,100%,0)";setTimeout(()=>{if(window.closeSheet)closeSheet(true);document.body.style.overflow=""},260)}else{s.classList.add("snap");s.style.transform="";setTimeout(()=>s.classList.remove("snap"),520)}};
 document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+})();
+</script>
+<script>/* ===== v14 premium touch: instant press feedback, springy release, tab pop, haptics ===== */
+(()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.addEventListener("touchstart",()=>{},{passive:true});/* lets iPhone show pressed states */
+const P=".btn,.item.cr,.stat,.lbc,.call,.step,.chips label,.nav button,.xs-top,.mxt,.mini,.xbtn,.rk,.sh-x,.exbar button,.exr,.dnav.dl,.dnav.dr,.tb button,.mic,.qx";
+let el=null,t0=0,sx=0,sy=0;
+const drop=()=>{if(el){el.classList.remove("prs");el=null}};
+const rel=()=>{if(!el)return;const e=el;el=null;setTimeout(()=>e.classList.remove("prs"),Math.max(0,80-(performance.now()-t0)))};
+document.addEventListener("pointerdown",e=>{if(e.button>0||RM)return;const x=e.target.closest&&e.target.closest(P);if(!x||x.disabled||x.closest("[disabled]"))return;el=x;t0=performance.now();sx=e.clientX;sy=e.clientY;x.classList.add("prs")},{passive:true});
+document.addEventListener("pointermove",e=>{if(el&&(Math.abs(e.clientX-sx)>9||Math.abs(e.clientY-sy)>9))drop()},{passive:true});
+document.addEventListener("pointerup",rel,{passive:true});document.addEventListener("pointercancel",drop,{passive:true});
+addEventListener("scroll",drop,{passive:true});
+document.addEventListener("click",e=>{if(!e.target.closest)return;
+ const n=e.target.closest(".nav button");
+ if(n){navigator.vibrate&&navigator.vibrate(8);if(!RM){n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop");setTimeout(()=>n.classList.remove("pop"),500)}return}
+ if(e.target.closest(".xs-top,.mxt,.step,.chips label"))navigator.vibrate&&navigator.vibrate(10)});
 })();
 </script>
 <script>
@@ -1132,7 +1192,7 @@ const key=e=>e.replace(/️/g,"");
 function fix(node){const t=node.nodeValue;if(!t||!RX.test(t))return;RX.lastIndex=0;let hit=false;const h=t.replace(RX,m=>{const k=MAP[key(m)];if(k===undefined)return m;hit=true;return k?"\u0000"+k+"\u0000":""});if(!hit)return;
   const f=document.createDocumentFragment();h.split("\u0000").forEach((p,i)=>{if(i%2){const s=document.createElement("span");s.innerHTML=svg(p);f.appendChild(s.firstChild)}else if(p)f.appendChild(document.createTextNode(p))});node.parentNode.replaceChild(f,node)}
 function scan(root){if(root.nodeType===3){const p=root.parentNode;if(p&&!SKIP.test(p.nodeName)&&!(p.closest&&p.closest("textarea,select,svg,[data-noi]")))fix(root);return}
-  if(root.nodeType!==1||SKIP.test(root.nodeName)||root.closest("svg,[data-noi]"))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return p&&!SKIP.test(p.nodeName)&&!p.closest("textarea,select,svg,[data-noi]")&&RX.test(n.nodeValue)?(RX.lastIndex=0,1):(RX.lastIndex=0,3)}});const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fix)}
+  if(root.nodeType!==1||SKIP.test(root.nodeName)||root.closest("svg,[data-noi]"))return;RX.lastIndex=0;if(!RX.test(root.textContent||"")){RX.lastIndex=0;return}RX.lastIndex=0;const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(n.nodeType===1)return SKIP.test(n.nodeName)||n.hasAttribute("data-noi")?2:3;RX.lastIndex=0;const ok=RX.test(n.nodeValue);RX.lastIndex=0;return ok?1:3}});const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fix)}
 window.__iconize=scan;
 const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")scan(m.target);else m.addedNodes.forEach(scan)}});
 const go=()=>{scan(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
@@ -1163,7 +1223,8 @@ const ymdL=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Str
 let GT=0,NAVL=[],LSAVE=null,me=null,imgs={front:null,back:null},ext={},L={uid:null,page:0},last="dash";
 $("#lg").src=LOGO;
 const toast=(t,bad)=>{const e=$("#toast");e.textContent=t;e.className="show"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(()=>e.className="",3500)};
-const M=h=>{document.querySelectorAll(".dnav").forEach(x=>x.remove());const m=$("#m");m.style.animation="none";void m.offsetHeight;m.style.animation="";m.innerHTML=h;scrollTo(0,0);anim()};
+const soon=()=>{const g=GT,m=$("#m");m.classList.add("ld");clearTimeout(soon.t);soon.t=setTimeout(()=>{if(g===GT&&m.classList.contains("ld"))M(spin)},280)};
+const M=h=>{clearTimeout(soon.t);document.querySelectorAll(".dnav").forEach(x=>x.remove());const m=$("#m");m.classList.remove("ld");m.style.animation="none";void m.offsetHeight;m.style.animation="";m.innerHTML=h;scrollTo(0,0);anim()};
 const spin='<div class="sk"></div><div class="sk s"></div><div class="sk"></div><div class="sk s"></div>',COL=["#2749c9","#6a2cb5","#b25200","#c99a00","#1f9d55"],stat=(n,v,d)=>{const i=STAGES.findIndex(x=>x[1]===n);return `<div class="stat"${d!==undefined?` data-d="${d}"`:""} style="--c:${COL[i]||"#14226b"}"><div class="ic">${["🆕","📄","🧪","🔔","🏆"][i]||"📊"}</div><b data-n="${v}">0</b><span>${n}</span></div>`};
 const HERO=`<div class="hero"><h2>Zak Doors &amp; Windows Expo</h2><p>SELMEX INDUSTRIES PVT. LTD. · Packaging &amp; Bonding Solutions</p><div class="pills"><span>📅 10–12 Dec 2026</span><span>📍 Yashobhoomi (IICC), New Delhi</span><span>🏢 Hall 2 · Stall DD7</span></div></div>`;
 const cnts=c=>STAGES.slice(0,5).map(([v])=>c.filter(x=>nz(x.lead_status)===v).length);
@@ -1393,9 +1454,10 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-qs]");if(!
   if(mob){cp();dlBlob(QI.blob,QI.fn);window.open(chat,"_blank");toast("Image saved"+(num?", number copied":"")+". In the chat tap 📎 → Gallery ✓");markSent();return}
   const go=()=>{window.open(chat,"_blank");markSent()};
   try{navigator.clipboard.write([new ClipboardItem({"image/png":QI.blob})]).then(()=>{toast("Image copied ✓ In WhatsApp press Ctrl+V, then Enter");go()}).catch(()=>{dlBlob(QI.blob,QI.fn);toast("Image saved. In WhatsApp click 📎 to attach it");go()})}catch(_){dlBlob(QI.blob,QI.fn);go()}});
-document.addEventListener("click",e=>{const b=e.target.closest(".btn,.step,.mic");if(!b)return;navigator.vibrate&&navigator.vibrate(6);const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height),p=document.createElement("span");p.className="rip";p.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.style.position=b.style.position||"relative";b.style.overflow="hidden";b.appendChild(p);setTimeout(()=>p.remove(),600)});
+document.addEventListener("click",e=>{const b=e.target.closest(".btn,.step,.mic");if(b&&navigator.vibrate)navigator.vibrate(6)});
 const pill=s=>`<span class="pill s-${String(s).replace(/[^A-Za-z]/g,"")}">${esc(LBL[s]||s)}</span>`;
-const row=c=>{const co=c.company_name||c.customer_name||"—",pn=c.company_name?(c.customer_name||""):"";return `<div class="item cr" onclick="detail('${c.id}')"><div class="av">${esc(co.charAt(0).toUpperCase())}</div><div class="mid"><b class="co">${esc(co)}</b>${pn||c.city?`<small class="pn">👤 ${esc(pn)}${pn&&c.city?" · ":""}${c.city?"📍 "+esc(c.city):""}</small>`:""}<div class="meta">${pill(c.lead_status)}${c.created_at?`<small class="dt">📅 ${fd(c.created_at)}${upd(c)?` · ✏️ ${fd(c.updated_at)}`:""}</small>`:""}</div>${c.expo_salespeople&&!L.uid?`<small class="by">🧑‍💼 ${esc(c.expo_salespeople.full_name)}</small>`:""}</div><div class="acts">${waNum(c)?`<a class="call wa" href="${waLink(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬</a>`:""}${c.mobile?`<a class="call" href="tel:${esc(c.mobile)}" onclick="event.stopPropagation()">📞</a>`:""}</div></div>`};
+const IC=k=>window.ICON?ICON(k):"";
+const row=c=>{const co=c.company_name||c.customer_name||"—",pn=c.company_name?(c.customer_name||""):"";return `<div class="item cr" onclick="detail('${c.id}')"><div class="av">${esc(co.charAt(0).toUpperCase())}</div><div class="mid"><b class="co">${esc(co)}</b>${pn||c.city?`<small class="pn">${IC("user")} ${esc(pn)}${pn&&c.city?" · ":""}${c.city?IC("pin")+" "+esc(c.city):""}</small>`:""}<div class="meta">${pill(c.lead_status)}${c.created_at?`<small class="dt">${IC("cal")} ${fd(c.created_at)}${upd(c)?` · ${IC("pen")} ${fd(c.updated_at)}`:""}</small>`:""}</div>${c.expo_salespeople&&!L.uid?`<small class="by">${IC("brief")} ${esc(c.expo_salespeople.full_name)}</small>`:""}</div><div class="acts">${waNum(c)?`<a class="call wa" href="${waLink(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${IC("msg")}</a>`:""}${c.mobile?`<a class="call" href="tel:${esc(c.mobile)}" onclick="event.stopPropagation()">${IC("phone")}</a>`:""}</div></div>`};
 
 async function init(){
   const{data:{session}}=await sb.auth.getSession();if(!session)return login();
@@ -1420,7 +1482,7 @@ function login(){setUI(false);document.body.classList.add("lgn");
     if(error){$("#le").textContent=error.message;b.disabled=false;b.innerHTML="<span>Login</span>";const c=$(".lg2-card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}else init()};
   $("#lgb").onclick=go;$("#p").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});$("#e").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#p").focus()}};setTimeout(()=>{const x=$("#e");x&&!x.value&&x.focus({preventScroll:true})},350)}
 async function out(){GT++;await sb.auth.signOut();me=null;login()}
-function go(p){last=p;GT++;NAVL=[];window.__cur=null;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));M(spin);({dash,up,cus,fu,lb,adm,all})[p]()}
+function go(p){last=p;GT++;NAVL=[];window.__cur=null;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));soon();({dash,up,cus,fu,lb,adm,all})[p]()}
 
 async function dash(){const gt=GT;
   let{data:c,error:_e}=await sb.from("expo_customers").select("id,customer_name,company_name,city,mobile,lead_status,next_followup_date,card_image_path,created_at,updated_at").eq("salesperson_id",me.id).order("created_at",{ascending:false});c=c||[];if(_e&&gt===GT)toast("Could not load: "+_e.message,1);
@@ -1495,7 +1557,9 @@ let EXPO=false,EXD=(()=>{if(EXPO_EDIT)try{const v=JSON.parse(localStorage.getIte
 const ist=d=>new Date(d+"T00:00:00+05:30"),exRange=()=>{let[a,b]=EXD;if(a>b)[a,b]=[b,a];return[ist(a).toISOString(),new Date(ist(b).getTime()+864e5).toISOString()]};
 let EXCOL=true;const EXPO_TAG_UNTIL="2026-12-31";
 const inExpo=d=>{const[f,t]=exRange(),x=new Date(d).toISOString();return x>=f&&x<t};
-const expoQ=q=>{if(!EXPO)return q;const[f,t]=exRange();return EXCOL?q.or(`and(created_at.gte.${f},created_at.lt.${t}),met_at_expo.is.true`):q.gte("created_at",f).lt("created_at",t)};
+const expoQ=q=>{if(!EXPO)return q;const[f,t]=exRange();let[a,b]=EXD;if(a>b)[a,b]=[b,a];
+  if(EXCOL&&EXDCOL)return q.or(`and(met_at_expo.is.true,expo_met_on.gte.${a},expo_met_on.lte.${b}),and(met_at_expo.is.true,expo_met_on.is.null,created_at.gte.${f},created_at.lt.${t})`);
+  return EXCOL?q.or(`and(created_at.gte.${f},created_at.lt.${t}),met_at_expo.is.true`):q.gte("created_at",f).lt("created_at",t)};
 async function sbw(fn,v){let r=await fn(v);for(let n=0;n<2&&r.error;n++){const m=r.error.message||"";const k=/expo_met_on/.test(m)?"expo_met_on":/met_at_expo/.test(m)?"met_at_expo":"";if(!k||!(k in v))break;if(k==="met_at_expo")EXCOL=false;else EXDCOL=false;const{[k]:_,...w}=v;v=w;r=await fn(v)}return r}
 let EXDCOL=true;const ymdIST=d=>new Date(new Date(d).getTime()+19800000).toISOString().slice(0,10);
 const exDefDay=c=>{if(c.expo_met_on)return String(c.expo_met_on).slice(0,10);if(c.created_at)return ymdIST(c.created_at)<=EXPO_DEF[1]&&ymdIST(c.created_at)>=EXPO_DEF[0]?ymdIST(c.created_at):inExpo(c.created_at)?ymdIST(c.created_at):EXPO_DEF[0];const t=ymdIST(Date.now()),[a,b]=EXPO_DEF;return t>=a&&t<=b?t:t>b?a:a};
@@ -1503,7 +1567,7 @@ const dS=d=>ist(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZ
 const exUI=()=>`<div class="xs ${EXPO?"on":""}" id="exw"><button type="button" class="xs-top" id="xsb" role="switch" aria-checked="${EXPO}" aria-label="Expo leads only"><span class="xs-ic">🎪</span><span class="xs-tx"><b>Expo leads only</b><small id="xst"></small></span><em id="exc"></em><span class="xs-sw"><i><span class="k1">👥</span><span class="k2">🎪</span></i><u>OFF</u><u>ON</u></span></button><div class="exbar" id="exbar"><span id="exs"></span>${EXPO_EDIT?'<button type="button" id="exe">✏️ Change dates</button>':""}</div>${EXPO_EDIT?`<div class="exd" id="exd"><label>From<input type="date" id="exfrom"></label><label>To<input type="date" id="exto"></label><button type="button" class="exr" id="exr">↺ Expo dates</button></div>`:""}</div>`;
 function exPaint(n){const w=$("#exw");if(!w)return;w.classList.toggle("on",EXPO);$("#xsb").setAttribute("aria-checked",EXPO);
   $("#xst").textContent=EXPO?"Showing customers met at the expo":"Showing all customers · slide to filter";
-  if(n!=null||!EXPO)$("#exc").textContent=EXPO&&n!=null?n:"";$("#exbar").classList.toggle("on",EXPO);$("#exs").textContent=`📅 ${exTxt()}${EXCOL?" + ticked “Met at Expo”":""}`;
+  if(n!=null||!EXPO)$("#exc").textContent=EXPO&&n!=null?n:"";$("#exbar").classList.toggle("on",EXPO);$("#exs").textContent=`📅 ${EXCOL&&EXDCOL?"Met on ":""}${exTxt()}${EXCOL&&!EXDCOL?" + ticked “Met at Expo”":""}`;
   const d=$("#exd");if(d){if(!EXPO)d.classList.remove("on");$("#exfrom").value=EXD[0];$("#exto").value=EXD[1]}}
 function exBind(){const re=()=>{L.page=0;load(true)},sv=()=>{try{localStorage.setItem("expoDates",JSON.stringify(EXD))}catch(_){}};
   $("#xsb").onclick=()=>{EXPO=!EXPO;navigator.vibrate&&navigator.vibrate(12);exPaint();re()};if(!EXPO_EDIT)return;
@@ -1518,7 +1582,7 @@ async function load(reset){if(!$("#ls")||!$("#gv"))return;const el=$("#ls"),tk=(
   q=gv?q.limit(1000):q.range(L.page*20,L.page*20+19);
   if(L.uid)q=q.eq("salesperson_id",L.uid);q=expoQ(q);const s=($("#q").value||"").replace(/[,()%]/g,""),f=$("#fs").value;
   if(s)q=q.or(`customer_name.ilike.%${s}%,company_name.ilike.%${s}%,mobile.ilike.%${s}%`);if(f)q=f==="Interested"?q.in("lead_status",["New","Interested"]):q.eq("lead_status",f);
-  let{data,count,error:qe}=await q;if(tk!==load.tk||!el.isConnected)return;if(qe&&EXPO&&EXCOL&&/met_at_expo/.test(qe.message)){EXCOL=false;return load(reset)}if(qe){el.innerHTML=`<div class="card">Could not load customers: ${esc(qe.message)}</div>`;return}data=data||[];count=count||0;exPaint(count);LSAVE={q:$("#q").value,fs:f,gv};if(reset)el.innerHTML="";el.querySelector("#mr")?.remove();
+  let{data,count,error:qe}=await q;if(tk!==load.tk||!el.isConnected)return;if(qe&&EXPO&&EXCOL&&/met_at_expo/.test(qe.message)){EXCOL=false;return load(reset)}if(qe&&EXPO&&EXDCOL&&/expo_met_on/.test(qe.message)){EXDCOL=false;return load(reset)}if(qe){el.innerHTML=`<div class="card">Could not load customers: ${esc(qe.message)}</div>`;return}data=data||[];count=count||0;exPaint(count);LSAVE={q:$("#q").value,fs:f,gv};if(reset)el.innerHTML="";el.querySelector("#mr")?.remove();
   const done=()=>{if(reset&&L.page===0){LC.set(key,{html:el.innerHTML,navl:[...NAVL]});if(LC.size>12)LC.delete(LC.keys().next().value)}};
   if(gv){const nm=c=>(c.company_name||c.customer_name||"").toLowerCase(),srt=(x,y)=>nm(x).localeCompare(nm(y)),G=new Map();
     data.forEach(c=>{const k=gv==="s"?(c.expo_salespeople?.full_name||"Unassigned"):nz(c.lead_status||"Interested");(G.get(k)||G.set(k,[]).get(k)).push(c)});
@@ -1530,7 +1594,7 @@ async function load(reset){if(!$("#ls")||!$("#gv"))return;const el=$("#ls"),tk=(
   done()}
 async function csv(){let{data,error:_e}=await expoQ(sb.from("expo_customers").select("*,expo_salespeople(full_name)")).order("created_at").limit(5000);if(_e)return toast("Could not export: "+_e.message,1);data=data||[];if(!data.length)return toast("Nothing to export",1);
   const rows=data.map(r=>{const{expo_salespeople:s,...o}=r;return{salesperson:s?.full_name,...o}}),k=Object.keys(rows[0]),q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k.join(","),...rows.map(r=>k.map(x=>q(r[x])).join(","))].join("\n")],{type:"text/csv"}));a.download=EXPO?"selmex_expo_leads_10-12_Dec.csv":"selmex_expo_customers.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k.join(","),...rows.map(r=>k.map(x=>q(r[x])).join(","))].join("\n")],{type:"text/csv"}));a.download=EXPO?"selmex_expo_leads_"+[...EXD].sort().join("_to_")+".csv":"selmex_expo_customers.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 const SGC=new Map();async function signed(p){if(!p)return"";const h=SGC.get(p);if(h&&h.t>Date.now())return h.u;const{data}=await sb.storage.from("expo-cards").createSignedUrl(p,300);const u=data?.signedUrl||"";if(u)SGC.set(p,{u,t:Date.now()+240000});return u}
 function backFromDetail(){window.__cur=null;
@@ -1549,7 +1613,7 @@ const DC=new Map();
 async function loadDetail(id){const[a,b]=await Promise.all([sb.from("expo_customers").select("*,expo_salespeople(full_name)").eq("id",id).single(),sb.from("expo_customer_products").select("product").eq("customer_id",id)]);if(!a.data)throw new Error("not found");const d={c:a.data,p:b.data||[]};DC.set(id,d);if(DC.size>40)DC.delete(DC.keys().next().value);return d}
 async function detail(id){window.__cur=id;const hit=DC.get(id);
   if(hit){renderDetail(id,hit.c,hit.p);loadDetail(id).then(d=>{if(window.__cur!==id||window.__dirty)return;if(JSON.stringify([d.c,d.p])!==JSON.stringify([hit.c,hit.p]))renderDetail(id,d.c,d.p)}).catch(()=>{});return}
-  M(spin);let d;try{d=await loadDetail(id)}catch(e){toast("Could not open customer",1);return}
+  GT++;soon();let d;try{d=await loadDetail(id)}catch(e){clearTimeout(soon.t);$("#m").classList.remove("ld");toast("Could not open customer",1);return}
   if(window.__cur!==id)return;renderDetail(id,d.c,d.p)}
 async function renderDetail(id,c,p){window.__dirty=false;const wa=waNum(c),idx=STAGES.findIndex(x=>x[0]===nz(c.lead_status)),nx=idx>=0&&idx<4?STAGES[idx+1]:null;let sel=nz(c.lead_status||"Interested");
   M(`<button class="btn l" onclick="backFromDetail()" style="margin:0 0 10px">‹ Back</button>
