@@ -288,6 +288,37 @@ main{contain:layout style}
 .qbar{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6eaf3;border-radius:0 0 28px 28px}.qbar .btn{flex:1;margin:0;min-height:50px;font-size:14px;padding:0 6px}.qbar .btn:first-child{flex:1.4}
 .qbar .btn:first-child{flex:2}.zoomv.q{display:block;overflow:auto;padding:14px;cursor:zoom-out;-webkit-overflow-scrolling:touch}.zoomv.q img{display:block;width:min(100%,720px);max-width:none;max-height:none;margin:0 auto}.qbar{flex-wrap:wrap}.qbar .btn[data-qs=wa],.qbar .btn[data-qs=gen]{flex:1 1 100%}.qimg img{display:block;width:100%;border-radius:16px;box-shadow:0 10px 28px -12px #14226b88;margin-bottom:12px}.qbar .btn:not([data-qs=wa]){flex:1 1 44%;min-width:0}#pst{min-height:48px}.tile{transition:transform .2s,box-shadow .2s}.tile:hover{transform:translateY(-2px)}.qbar .btn[data-pi=dl]{flex:1 1 100%!important}
 .mexw{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}.mexw small{color:var(--mu);font-size:12px;padding-left:4px}.mexw input:checked+span{background:linear-gradient(135deg,#d62027,#1f9d55)!important}
+/* ===== Expo segmented slider ===== */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;margin:0 0 12px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff1a}
+.sgi{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:15px;background:#fff;box-shadow:0 8px 20px -8px #000a;transition:transform .5s cubic-bezier(.3,1.25,.45,1),background .4s,box-shadow .4s}
+.seg.on .sgi{transform:translateX(100%);background:linear-gradient(120deg,#0b5d34,#1f9d55 60%,#2fbf6e);box-shadow:0 0 0 1px #8cf0b466,0 10px 26px -8px #1f9d55}
+.sg{position:relative;z-index:1;border:0;background:none;min-height:50px;border-radius:15px;color:#ffffffb3;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:color .35s}
+.sg span{font-size:17px;transition:transform .4s}.sg.act{color:var(--navy)}.seg.on .sg.act{color:#fff}.sg.act span{transform:scale(1.15)}
+.sg em{font-style:normal;font-size:12px;font-weight:800;min-width:24px;padding:2px 8px;border-radius:20px;background:#ffffff33;font-variant-numeric:tabular-nums}.sg em:empty{display:none}
+@media(hover:hover){.sg:not(.act):hover{color:#fff}}
+.exbar{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:-4px 4px 12px;color:#ffffffcc;font-size:12.5px;font-weight:600;animation:rise .35s both}.exbar.on{display:flex}
+.exbar button{border:1px solid #ffffff40;background:#ffffff1a;color:#fff;border-radius:20px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.exd{margin:-2px 0 12px!important}
+/* ===== Voice note sheet ===== */
+.mic{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#eef1ff,#e9f7ef)!important;border:1px solid #d6def2!important;color:var(--navy)!important}
+.mdot{width:8px;height:8px;border-radius:50%;background:#d62027;box-shadow:0 0 0 3px #d6202726}
+.vb{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6px}
+.vorb{position:relative;width:128px;height:128px;display:grid;place-items:center;margin:4px auto 2px}
+.vorb b{position:relative;z-index:2;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#d62027,#14226b 60%,#1f9d55);box-shadow:0 14px 34px -10px #d62027cc;animation:vbeat 1.4s ease-in-out infinite}
+.vorb i{position:absolute;inset:21px;border-radius:50%;border:2px solid #d6202766;animation:vring 2.1s ease-out infinite}.vorb i:nth-child(2){animation-delay:.7s;border-color:#14226b55}.vorb i:nth-child(3){animation-delay:1.4s;border-color:#1f9d5566}
+@keyframes vring{from{transform:scale(.95);opacity:1}to{transform:scale(1.75);opacity:0}}@keyframes vbeat{50%{transform:scale(1.06)}}
+.vorb.idle i{display:none}.vorb.idle b{animation:none;background:linear-gradient(135deg,#14226b,#1f9d55);box-shadow:0 10px 26px -12px #14226b}
+.vwave{display:flex;gap:5px;height:28px;align-items:center;margin:2px 0 8px}.vwave s{display:block;width:5px;height:100%;border-radius:5px;background:linear-gradient(#d62027,#14226b);transform-origin:center;animation:vw .9s ease-in-out infinite}
+.vwave s:nth-child(2){animation-delay:-.15s}.vwave s:nth-child(3){animation-delay:-.3s}.vwave s:nth-child(4){animation-delay:-.45s}.vwave s:nth-child(5){animation-delay:-.6s}.vwave s:nth-child(6){animation-delay:-.75s}.vwave s:nth-child(7){animation-delay:-.9s}
+@keyframes vw{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}.vwave.idle{display:none}
+.vst{font-weight:800;color:var(--navy);font-size:15px}
+.vlive{width:100%;min-height:96px;margin-top:12px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 22px -14px #14226b77;text-align:left;font-size:16.5px;line-height:1.55;color:var(--tx);white-space:pre-wrap}.vlive .int{color:#9aa3b8}.vlive .ph{color:#b3bacb}
+.vres{width:100%}.vcard{text-align:left;margin-top:12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 8px 22px -14px #14226b77;border:1.5px solid #e6eaf3;animation:rise .4s both}
+.vcard.pro{border:2px solid #1f9d55;box-shadow:0 12px 28px -14px #1f9d55aa}.vcard h5{margin:0 0 4px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}.vcard.pro h5{color:var(--dg)}
+.vcard textarea{border:0;padding:4px 0;min-height:64px;font-size:16px;line-height:1.5;box-shadow:none!important;resize:vertical;background:transparent}
+.vnote{display:block;margin-top:10px;color:var(--mu);font-size:12px}
+.vsk{height:84px;border-radius:18px;margin-top:12px;background:linear-gradient(100deg,#e7ecf5 20%,#f6f8fc 40%,#e7ecf5 60%);background-size:220% 100%;animation:shim 1.2s linear infinite}.vsk.s{height:60px}
+#vbar{flex-wrap:nowrap}#vbar .btn{flex:1 1 0!important;min-width:0;font-size:14px}#vbar .btn:first-child{flex:1.5 1 0!important}#vbar .btn.l{background:#eef1f6}
 /* ===== Expo Mode sliding switch ===== */
 .exw{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 16px;border-radius:22px;background:#fff;border:1.5px solid #e3e8f2;transition:background .4s,border-color .4s,box-shadow .4s}
 .exw.on{background:linear-gradient(120deg,#0c1650,#14226b 45%,#0b5d34);border-color:#8cf0b4;box-shadow:0 0 0 4px #1f9d5533,0 16px 34px -12px #1f9d55bb}
@@ -320,7 +351,7 @@ const STATUS=STAGES.map(x=>x[0]),LBL=Object.fromEntries(STAGES);LBL.New=LBL.Inte
 const fd=d=>d?new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"",ft=d=>d?new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}):"",upd=c=>c.updated_at&&c.created_at&&new Date(c.updated_at)-new Date(c.created_at)>60000;
 const nz=v=>v==="New"?"Interested":v;const DV=(()=>{const C={क:"k",ख:"kh",ग:"g",घ:"gh",ङ:"n",च:"ch",छ:"chh",ज:"j",झ:"jh",ञ:"n",ट:"t",ठ:"th",ड:"d",ढ:"dh",ण:"n",त:"t",थ:"th",द:"d",ध:"dh",न:"n",प:"p",फ:"f",ब:"b",भ:"bh",म:"m",य:"y",र:"r",ल:"l",व:"v",श:"sh",ष:"sh",स:"s",ह:"h",ळ:"l"},V={अ:"a",आ:"aa",इ:"i",ई:"ee",उ:"u",ऊ:"oo",ऋ:"ri",ए:"e",ऐ:"ai",ओ:"o",औ:"au",ऑ:"o"},M={"ा":"a","ि":"i","ी":"ee","ु":"u","ू":"oo","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri","ॉ":"o","ं":"n","ँ":"n","ः":"h"},S="ािीुूेैोौृॉ";
 return t=>t.replace(/[\u0900-\u097F]+/g,w=>{const a=[...w];let o="";for(let i=0;i<a.length;i++){const h=a[i],x=a[i+1];if(h==="़")continue;if(C[h]!==undefined){o+=C[h];if(x==="़")i++;const y=a[i+1];if(y==="्")i++;else if(!(y&&S.includes(y))&&i<a.length-1)o+="a"}else if(V[h])o+=V[h];else if(M[h]!==undefined)o+=M[h];else if(h==="।")o+="."}return o})})();
-const mic=sel=>`<div class="vrow"><button type="button" class="mic" data-t='${sel}'>🎤 Bolo (Hinglish)</button></div>`;
+const mic=sel=>`<div class="vrow"><button type="button" class="mic" data-t='${sel}'><span class="mdot"></span>🎙️ Speak · Hindi / English</button></div>`;
 const FIELDS=[["company_name","Company name *"],["customer_name","Customer name"],["designation","Designation"],["mobile","Mobile"],["alternate_mobile","Alt. mobile / WhatsApp"],["email","Email"],["website","Website"],["address","Address"],["city","City"],["state","State"],["country","Country"],["industry","Industry"],["customer_type","Customer type"]];
 const INDUSTRIES=["Doors & Windows","Façade & Glass","Construction & Contractors","Builders & Real Estate","Interiors & Furniture","Packaging & Logistics","Manufacturing & Industrial","Dealer / Trader","Other"];
 const normInd=s=>{if(!s)return"";const t=String(s).toLowerCase(),m=[[/door|window|fenestr|upvc|alumin/,0],[/fa[cç]ade|glass|glaz|cladding|curtain/,1],[/construct|contract|civil|infra|engineer/,2],[/build|real ?estate|develop|propert/,3],[/interior|furniture|carpent|wood|modular|kitchen/,4],[/packag|logistic|courier|warehouse|carton|box/,5],[/manufactur|industr|factory|fabricat|machine|plastic|chemical/,6],[/dealer|trader|distribut|supplier|wholesal|retail|trading/,7]];for(const[r,i]of m)if(r.test(t))return INDUSTRIES[i];return"Other"};
@@ -351,7 +382,7 @@ document.addEventListener("click",async e=>{
 
 let DRL=[],PMAP={},IP=null;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isSA=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-function closeSheet(now){const o=document.querySelector(".sheet-bg");if(!o)return;document.body.style.overflow="";if(now)return o.remove();o.classList.add("out");setTimeout(()=>o.remove(),230)}
+function closeSheet(now){if(window.stopVoice)stopVoice();const o=document.querySelector(".sheet-bg");if(!o)return;document.body.style.overflow="";if(now)return o.remove();o.classList.add("out");setTimeout(()=>o.remove(),230)}
 function openSheet(t,h,sub){closeSheet(true);const o=document.createElement("div");o.className="sheet-bg";o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="sh-h"><div style="flex:1"><h3>${esc(t)}</h3>${sub?`<small>${sub}</small>`:""}</div><button class="sh-x" onclick="closeSheet()" aria-label="Close">✕</button></div>${h}</div>`;o.onclick=e=>{if(e.target===o)closeSheet()};document.body.appendChild(o);document.body.style.overflow="hidden"}
 const cardC=(c,i)=>`<div class="sc" style="--d:${Math.min(i,10)}"><div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><h4>${esc(c.company_name||c.customer_name||"—")}</h4><small style="color:var(--mu)">${esc(c.customer_name||"")}${c.designation?" · "+esc(c.designation):""}</small></div>${pill(c.lead_status)}</div>
 ${c.mobile?`<div class="l"><i>📞</i><span>${esc(c.mobile)}${c.alternate_mobile?" · "+esc(c.alternate_mobile):""}</span></div>`:""}${c.email?`<div class="l"><i>✉️</i><span>${esc(c.email)}</span></div>`:""}${c.address||c.city?`<div class="l"><i>📍</i><span>${esc([c.address,c.city].filter(Boolean).join(", "))}</span></div>`:""}
@@ -645,7 +676,7 @@ async function verify(){ext.industry=normInd(ext.industry)||null;
 function cus(){L={uid:me.id,page:0};listUI()}
 function all(){L={uid:null,page:0};listUI(true)}
 const STG_ORDER=["Interested","Quotation Sent","Negotiation","Converted","Follow-up Required","Not Interested"],STG_ICO={"Interested":"🆕","Quotation Sent":"🧾","Negotiation":"🧪","Converted":"🏆","Follow-up Required":"📅","Not Interested":"🚫"};
-function listUI(adm){const T=L.title;M(`${T?`<div class="lbh"><button class="btn l" id="bk">← Leaderboard</button><div><h3>${esc(T)}</h3><small>Customers by stage</small></div></div>`:""}<input id="q" placeholder="🔍 Search company, name, mobile…">${mic("#q")}<div class="lrow"><select id="fs"><option value="">All statuses</option>${STAGES.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select><select id="gv"><option value="">Latest first</option><option value="p" ${T?"selected":""}>Group by stage</option>${T?"":'<option value="s">Group by salesperson</option>'}</select></div>${exUI()}${adm?'<button class="btn l w" id="csv">⬇ Export CSV</button>':""}<div id="ls" class="lgrid" style="margin-top:12px"></div>`);
+function listUI(adm){const T=L.title;M(`${exUI()}${T?`<div class="lbh"><button class="btn l" id="bk">← Leaderboard</button><div><h3>${esc(T)}</h3><small>Customers by stage</small></div></div>`:""}<input id="q" placeholder="🔍 Search company, name, mobile…"><div class="lrow"><select id="fs"><option value="">All statuses</option>${STAGES.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select><select id="gv"><option value="">Latest first</option><option value="p" ${T?"selected":""}>Group by stage</option>${T?"":'<option value="s">Group by salesperson</option>'}</select></div>${adm?'<button class="btn l w" id="csv">⬇ Export CSV</button>':""}<div id="ls" class="lgrid" style="margin-top:12px"></div>`);
   if(L.restore&&LSAVE){$("#q").value=LSAVE.q;$("#fs").value=LSAVE.fs;$("#gv").value=LSAVE.gv}
   exPaint();exBind();
   let t;$("#q").oninput=()=>{clearTimeout(t);t=setTimeout(()=>{L.page=0;load(true)},300)};$("#fs").onchange=()=>{L.page=0;load(true)};$("#gv").onchange=()=>{L.page=0;load(true)};if(adm)$("#csv").onclick=csv;const bk=$("#bk");if(bk)bk.onclick=()=>go("lb");load(true)}
@@ -659,10 +690,13 @@ const inExpo=d=>{const[f,t]=exRange(),x=new Date(d).toISOString();return x>=f&&x
 const expoQ=q=>{if(!EXPO)return q;const[f,t]=exRange();return EXCOL?q.or(`and(created_at.gte.${f},created_at.lt.${t}),met_at_expo.is.true`):q.gte("created_at",f).lt("created_at",t)};
 async function sbw(fn,v){let r=await fn(v);if(r.error&&/met_at_expo/.test(r.error.message||"")){EXCOL=false;const{met_at_expo,...w}=v;r=await fn(w)}return r}
 const dS=d=>ist(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"}),exTxt=()=>{let[a,b]=EXD;if(a>b)[a,b]=[b,a];return a===b?dS(a):dS(a)+" – "+dS(b)};
-const exUI=()=>`<div class="exw" id="exw"><label class="sw" aria-label="Expo Mode"><input type="checkbox" id="exb"><span class="trk"><span class="knob">🎪</span></span></label><div class="exl"><b>Expo Mode</b><small id="exs"></small></div></div>${EXPO_EDIT?`<div class="exd" id="exd"><label>From<input type="date" id="exfrom"></label><label>To<input type="date" id="exto"></label><button type="button" class="exr" id="exr">↺ Expo dates</button></div>`:""}`;
-function exPaint(n){const w=$("#exw");if(!w)return;w.classList.toggle("on",EXPO);$("#exb").checked=EXPO;$("#exs").textContent=EXPO?`ON · ${exTxt()}${n!=null?" · "+n+" customer"+(n===1?"":"s"):""}`:"OFF · showing all customers";const d=$("#exd");if(d){d.classList.toggle("on",EXPO);$("#exfrom").value=EXD[0];$("#exto").value=EXD[1]}}
+const exUI=()=>`<div class="seg ${EXPO?"on":""}" id="exw" role="tablist"><i class="sgi"></i><button type="button" class="sg" data-ex="0" role="tab"><span>👥</span>All customers</button><button type="button" class="sg" data-ex="1" role="tab"><span>🎪</span>Expo leads<em id="exc"></em></button></div><div class="exbar" id="exbar"><span id="exs"></span>${EXPO_EDIT?'<button type="button" id="exe">📅 Change dates</button>':""}</div>${EXPO_EDIT?`<div class="exd" id="exd"><label>From<input type="date" id="exfrom"></label><label>To<input type="date" id="exto"></label><button type="button" class="exr" id="exr">↺ Expo dates</button></div>`:""}`;
+function exPaint(n){const w=$("#exw");if(!w)return;w.classList.toggle("on",EXPO);w.querySelectorAll(".sg").forEach(b=>{const a=(b.dataset.ex==="1")===EXPO;b.classList.toggle("act",a);b.setAttribute("aria-selected",a)});
+  if(n!=null||!EXPO)$("#exc").textContent=EXPO&&n!=null?n:"";$("#exbar").classList.toggle("on",EXPO);$("#exs").textContent=`📅 ${exTxt()}${EXCOL?" · plus customers ticked “Met at Expo”":""}`;
+  const d=$("#exd");if(d){if(!EXPO)d.classList.remove("on");$("#exfrom").value=EXD[0];$("#exto").value=EXD[1]}}
 function exBind(){const re=()=>{L.page=0;load(true)},sv=()=>{try{localStorage.setItem("expoDates",JSON.stringify(EXD))}catch(_){}};
-  $("#exb").onchange=e=>{EXPO=e.target.checked;navigator.vibrate&&navigator.vibrate(12);exPaint();re()};if(!EXPO_EDIT)return;
+  $("#exw").onclick=e=>{const b=e.target.closest("[data-ex]");if(!b)return;const v=b.dataset.ex==="1";if(v===EXPO)return;EXPO=v;navigator.vibrate&&navigator.vibrate(10);exPaint();re()};if(!EXPO_EDIT)return;
+  $("#exe").onclick=()=>$("#exd").classList.toggle("on");
   $("#exfrom").onchange=e=>{if(!e.target.value)return;EXD[0]=e.target.value;sv();exPaint();re()};
   $("#exto").onchange=e=>{if(!e.target.value)return;EXD[1]=e.target.value;sv();exPaint();re()};
   $("#exr").onclick=()=>{EXD=[...EXPO_DEF];sv();exPaint();re();toast("Expo dates restored ✓")}}
@@ -763,16 +797,38 @@ async function adm(){const gt=GT;DRL.length=0;const[{data:c0=[]},{data:pr0=[]},{
   PMAP=pr.reduce((o,p)=>((o[p.customer_id]=o[p.customer_id]||[]).push(p.product),o),{}),
   city=x=>(x.city||"").trim().toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
   if(gt!==GT)return;M(`${greet()}<div class="grid">${cnts(c).map((n,i)=>stat(STAGES[i][1],n,DRL.push(()=>sheetList(STAGES[i][1],c.filter(x=>nz(x.lead_status)===STAGES[i][0])))-1)).join("")}</div>
-  <button class="btn g w" style="margin:0 0 12px" onclick="EXPO=true;go('all')">🎪 All Expo leads</button><p style="font-size:13px;margin:2px 4px 12px">👆 Tap any stage, bar, city, product or salesperson to see company details.</p>
+  <p style="font-size:13px;margin:2px 4px 12px">👆 Tap any stage, bar, city, product or salesperson to see company details.</p>
   <div class="cols">${box("Salesperson-wise customers",l.map(r=>[r.full_name,r.total]),6,n=>c.filter(x=>(x.expo_salespeople||{}).full_name===n),"Salesperson")}${box("Product-wise interest",cnt(pr,x=>x.product),6,n=>{const s=new Set(pr.filter(p=>p.product===n).map(p=>p.customer_id));return c.filter(x=>s.has(x.id))},"Product")}${box("Industry-wise",cnt(c,x=>normInd(x.industry)),6,n=>c.filter(x=>(normInd(x.industry)||"Not specified")===n),"Industry")}${box("City-wise",cnt(c,city),6,n=>c.filter(x=>(city(x)||"Not specified")===n),"City")}</div>`)}
 
 
-document.addEventListener("click",e=>{const b=e.target.closest(".mic");if(!b)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return toast("Voice typing is not supported here. Use Chrome (Android) or Safari (iPhone/iPad).",1);
-  if(b.rec){b.rec.stop();return}
-  const t=document.querySelector(b.dataset.t);if(!t)return;const r=new SR();r.lang="hi-IN";r.continuous=true;r.interimResults=false;b.rec=r;b.classList.add("on");b.textContent="⏹ Sun raha hoon… (stop)";
-  r.onresult=ev=>{let x="";for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)x+=ev.results[i][0].transcript+" ";x=DV(x).trim();if(x){t.value=(t.value?t.value+" ":"")+x;t.dispatchEvent(new Event("input"))}};
-  r.onerror=ev=>toast(ev.error==="not-allowed"?"Please allow microphone permission":"Voice error: "+ev.error,1);
-  r.onend=()=>{b.rec=null;b.classList.remove("on");b.textContent="🎤 Bolo (Hinglish)"};try{r.start()}catch(_){}});
+/* ===== Voice notes: Hindi / English / Hinglish → professional English ===== */
+const VOICE_URL=SUPABASE_URL+"/functions/v1/expo-voice";let VS=null;
+window.stopVoice=()=>{if(VS){VS.dead=true;VS.stopped=true;try{VS.rec&&VS.rec.abort()}catch(_){}VS=null}};
+document.addEventListener("click",e=>{const b=e.target.closest(".mic");if(!b)return;const t=document.querySelector(b.dataset.t);if(t)voiceOpen(t)});
+function voiceOpen(target){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return toast("Voice typing works in Chrome (Android / computer) or Safari (iPhone / iPad).",1);
+  openSheet("🎙️ Voice note",`<div class="sh-b vb"><div class="vorb" id="vorb"><i></i><i></i><i></i><b>🎙️</b></div><div class="vwave" id="vwave"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="vst" id="vst">Listening… speak in Hindi, English or both</div><div class="vlive" id="vlive"><span class="ph">Your words will appear here as you speak…</span></div><div id="vres" class="vres"></div></div><div class="qbar" id="vbar"><button type="button" class="btn r" id="vstop">⏹ Done speaking</button></div>`,"Hindi · English · Hinglish → clean English note");
+  const S=VS={t:target,base:"",cur:"",stopped:false,dead:false,n:0};
+  const live=(fin,int)=>{const l=$("#vlive");if(!l)return;const a=DV((S.base+" "+fin).trim()),c=DV(int||"");l.innerHTML=a||c?esc(a)+(c?` <span class="int">${esc(c)}</span>`:""):'<span class="ph">Your words will appear here as you speak…</span>'};
+  const start=()=>{const r=new SR();S.rec=r;r.lang="hi-IN";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+    r.onresult=ev=>{let fin="",int="";for(let i=0;i<ev.results.length;i++){const x=ev.results[i][0].transcript.trim();if(ev.results[i].isFinal)fin=fin&&x.startsWith(fin)?x:(fin?fin+" "+x:x);else int+=" "+x}S.cur=fin;live(fin,int.trim())};
+    r.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){toast("Please allow the microphone for this site",1);S.stopped=true}};
+    r.onend=()=>{if(S.dead)return;S.base=(S.base+" "+S.cur).trim();S.cur="";if(!S.stopped&&S.n<30){S.n++;try{start()}catch(_){finish()}}else finish()};
+    try{r.start()}catch(_){}};
+  $("#vstop").onclick=()=>{S.stopped=true;$("#vstop").disabled=true;$("#vstop").textContent="Finishing…";try{S.rec.stop()}catch(_){finish()}};
+  const put=txt=>{txt=String(txt||"").trim();if(!txt)return;const t=S.t;t.value=(t.value?t.value.replace(/\s+$/,"")+"\n":"")+txt;t.dispatchEvent(new Event("input",{bubbles:true}));closeSheet();toast("Voice note added ✓")};
+  async function finish(){if(S.done||S.dead)return;S.done=true;const raw=S.base.trim(),o=$("#vorb"),w=$("#vwave");o&&o.classList.add("idle");w&&w.classList.add("idle");
+    const bar=$("#vbar"),st=$("#vst"),res=$("#vres");if(!bar)return;
+    if(!raw){st.textContent="Didn't catch that. Try again a little closer to the phone.";bar.innerHTML=`<button type="button" class="btn r" id="vagain">🎙️ Speak again</button>`;$("#vagain").onclick=()=>voiceOpen(S.t);return}
+    const spoken=DV(raw);$("#vlive").classList.add("hide");st.textContent="✨ Making it a clear English note…";res.innerHTML='<div class="vsk"></div><div class="vsk s"></div>';bar.innerHTML="";
+    let en="",hi=spoken;try{const j=await polish(raw);en=j.english||"";hi=j.hinglish||spoken}catch(_){}
+    if(S.dead)return;
+    st.textContent=en?"Done ✓ Check it and add it to the note":"Here is what you said";
+    res.innerHTML=(en?`<div class="vcard pro"><h5>✨ Professional English</h5><textarea id="ven" rows="3">${esc(en)}</textarea></div>`:"")+`<div class="vcard"><h5>🗣️ As spoken${en?"":" (Hinglish)"}</h5><textarea id="vhi" rows="3">${esc(hi)}</textarea></div>${en?"":'<small class="vnote">The English version needs the <b>expo-voice</b> function in Supabase.</small>'}`;
+    bar.innerHTML=(en?`<button type="button" class="btn g" id="vuse">✅ Use English</button>`:"")+`<button type="button" class="btn ${en?"l":"g"}" id="vusehi">${en?"Use as spoken":"✅ Use this"}</button><button type="button" class="btn l" id="vagain">🎙️ Again</button>`;
+    if(en)$("#vuse").onclick=()=>put($("#ven").value);$("#vusehi").onclick=()=>put($("#vhi").value);$("#vagain").onclick=()=>voiceOpen(S.t)}
+  start()}
+async function polish(text){const{data:{session}}=await sb.auth.getSession(),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+  try{const r=await fetch(VOICE_URL,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token,apikey:SUPABASE_ANON_KEY},body:JSON.stringify({text})});if(!r.ok)throw new Error("voice "+r.status);return await r.json()}finally{clearTimeout(tm)}}
 init();
 </script></body></html>
