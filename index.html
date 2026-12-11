@@ -288,6 +288,26 @@ main{contain:layout style}
 .qbar{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6eaf3;border-radius:0 0 28px 28px}.qbar .btn{flex:1;margin:0;min-height:50px;font-size:14px;padding:0 6px}.qbar .btn:first-child{flex:1.4}
 .qbar .btn:first-child{flex:2}.zoomv.q{display:block;overflow:auto;padding:14px;cursor:zoom-out;-webkit-overflow-scrolling:touch}.zoomv.q img{display:block;width:min(100%,720px);max-width:none;max-height:none;margin:0 auto}.qbar{flex-wrap:wrap}.qbar .btn[data-qs=wa],.qbar .btn[data-qs=gen]{flex:1 1 100%}.qimg img{display:block;width:100%;border-radius:16px;box-shadow:0 10px 28px -12px #14226b88;margin-bottom:12px}.qbar .btn:not([data-qs=wa]){flex:1 1 44%;min-width:0}#pst{min-height:48px}.tile{transition:transform .2s,box-shadow .2s}.tile:hover{transform:translateY(-2px)}.qbar .btn[data-pi=dl]{flex:1 1 100%!important}
 .mexw{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}.mexw small{color:var(--mu);font-size:12px;padding-left:4px}.mexw input:checked+span{background:linear-gradient(135deg,#d62027,#1f9d55)!important}
+/* ===== Expo sliding switch (list) ===== */
+.xs{margin:0 0 12px;border-radius:22px;background:linear-gradient(135deg,#ffffff1c,#ffffff0d);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff22,0 10px 30px -18px #000;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .5s,border-color .5s,box-shadow .5s;overflow:hidden}
+.xs.on{background:linear-gradient(120deg,#0b5d34ee,#14226bdd 75%);border-color:#8cf0b488;box-shadow:0 0 0 4px #1f9d5526,0 16px 40px -16px #1f9d55}
+.xs-top{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xs-top:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:22px}
+.xs-ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff26;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .5s}
+.xs.on .xs-ic{transform:rotate(-10deg) scale(1.08);background:#ffffff2e}
+.xs-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:#fff}.xs-tx b{font-size:16px;letter-spacing:.2px}.xs-tx small{font-size:12.5px;color:#ffffffb8;font-weight:600}
+.xs em{font-style:normal;font-size:14px;font-weight:800;padding:4px 11px;border-radius:999px;background:#fff;color:#0b5d34;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px -4px #0007;animation:rise .35s both}.xs em:empty{display:none}
+.xs-sw{position:relative;width:82px;height:42px;flex:0 0 82px;border-radius:999px;background:#ffffff26;box-shadow:inset 0 2px 6px #0004,inset 0 0 0 1px #ffffff33;transition:background .45s}
+.xs.on .xs-sw{background:linear-gradient(135deg,#2fbf6e,#1f9d55);box-shadow:inset 0 2px 6px #0003,0 0 18px #2fbf6e88}
+.xs-sw u{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;letter-spacing:.6px;text-decoration:none;color:#ffffffcc;transition:opacity .3s}
+.xs-sw u:nth-of-type(1){right:11px}.xs-sw u:nth-of-type(2){left:12px;opacity:0}.xs.on .xs-sw u:nth-of-type(1){opacity:0}.xs.on .xs-sw u:nth-of-type(2){opacity:1;color:#fff}
+.xs-sw i{position:absolute;z-index:1;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 4px 10px #0005;display:grid;place-items:center;font-size:16px;font-style:normal;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.xs-sw i span{grid-area:1/1;transition:opacity .3s,transform .4s}.xs-sw .k2{opacity:0;transform:scale(.4)}
+.xs.on .xs-sw i{transform:translateX(40px)}.xs.on .xs-sw .k1{opacity:0;transform:scale(.4)}.xs.on .xs-sw .k2{opacity:1;transform:none}
+.xs .exbar{margin:0;padding:10px 16px 12px;border-top:1px solid #ffffff22}
+.xs .exd{margin:0 12px 12px!important}
+@media(max-width:420px){.xs-tx small{display:none}.xs-top{gap:11px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.xs *, .xs{transition:none!important;animation:none!important}}
 /* ===== Expo segmented slider ===== */
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;margin:0 0 12px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff1a}
 .sgi{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:15px;background:#fff;box-shadow:0 8px 20px -8px #000a;transition:transform .5s cubic-bezier(.3,1.25,.45,1),background .4s,box-shadow .4s}
@@ -726,12 +746,13 @@ async function sbw(fn,v){let r=await fn(v);for(let n=0;n<2&&r.error;n++){const m
 let EXDCOL=true;const ymdIST=d=>new Date(new Date(d).getTime()+19800000).toISOString().slice(0,10);
 const exDefDay=c=>{if(c.expo_met_on)return String(c.expo_met_on).slice(0,10);if(c.created_at&&inExpo(c.created_at))return ymdIST(c.created_at);let[a,b]=EXD;if(a>b)[a,b]=[b,a];const t=ymdIST(Date.now());return t>=a&&t<=b?t:a};
 const dS=d=>ist(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"}),exTxt=()=>{let[a,b]=EXD;if(a>b)[a,b]=[b,a];return a===b?dS(a):dS(a)+" – "+dS(b)};
-const exUI=()=>`<div class="seg ${EXPO?"on":""}" id="exw" role="tablist"><i class="sgi"></i><button type="button" class="sg" data-ex="0" role="tab"><span>👥</span>All customers</button><button type="button" class="sg" data-ex="1" role="tab"><span>🎪</span>Expo leads<em id="exc"></em></button></div><div class="exbar" id="exbar"><span id="exs"></span>${EXPO_EDIT?'<button type="button" id="exe">📅 Change dates</button>':""}</div>${EXPO_EDIT?`<div class="exd" id="exd"><label>From<input type="date" id="exfrom"></label><label>To<input type="date" id="exto"></label><button type="button" class="exr" id="exr">↺ Expo dates</button></div>`:""}`;
-function exPaint(n){const w=$("#exw");if(!w)return;w.classList.toggle("on",EXPO);w.querySelectorAll(".sg").forEach(b=>{const a=(b.dataset.ex==="1")===EXPO;b.classList.toggle("act",a);b.setAttribute("aria-selected",a)});
-  if(n!=null||!EXPO)$("#exc").textContent=EXPO&&n!=null?n:"";$("#exbar").classList.toggle("on",EXPO);$("#exs").textContent=`📅 ${exTxt()}${EXCOL?" · plus customers ticked “Met at Expo”":""}`;
+const exUI=()=>`<div class="xs ${EXPO?"on":""}" id="exw"><button type="button" class="xs-top" id="xsb" role="switch" aria-checked="${EXPO}" aria-label="Expo leads only"><span class="xs-ic">🎪</span><span class="xs-tx"><b>Expo leads only</b><small id="xst"></small></span><em id="exc"></em><span class="xs-sw"><i><span class="k1">👥</span><span class="k2">🎪</span></i><u>OFF</u><u>ON</u></span></button><div class="exbar" id="exbar"><span id="exs"></span>${EXPO_EDIT?'<button type="button" id="exe">✏️ Change dates</button>':""}</div>${EXPO_EDIT?`<div class="exd" id="exd"><label>From<input type="date" id="exfrom"></label><label>To<input type="date" id="exto"></label><button type="button" class="exr" id="exr">↺ Expo dates</button></div>`:""}</div>`;
+function exPaint(n){const w=$("#exw");if(!w)return;w.classList.toggle("on",EXPO);$("#xsb").setAttribute("aria-checked",EXPO);
+  $("#xst").textContent=EXPO?"Showing customers met at the expo":"Showing all customers · slide to filter";
+  if(n!=null||!EXPO)$("#exc").textContent=EXPO&&n!=null?n:"";$("#exbar").classList.toggle("on",EXPO);$("#exs").textContent=`📅 ${exTxt()}${EXCOL?" + ticked “Met at Expo”":""}`;
   const d=$("#exd");if(d){if(!EXPO)d.classList.remove("on");$("#exfrom").value=EXD[0];$("#exto").value=EXD[1]}}
 function exBind(){const re=()=>{L.page=0;load(true)},sv=()=>{try{localStorage.setItem("expoDates",JSON.stringify(EXD))}catch(_){}};
-  $("#exw").onclick=e=>{const b=e.target.closest("[data-ex]");if(!b)return;const v=b.dataset.ex==="1";if(v===EXPO)return;EXPO=v;navigator.vibrate&&navigator.vibrate(10);exPaint();re()};if(!EXPO_EDIT)return;
+  $("#xsb").onclick=()=>{EXPO=!EXPO;navigator.vibrate&&navigator.vibrate(12);exPaint();re()};if(!EXPO_EDIT)return;
   $("#exe").onclick=()=>$("#exd").classList.toggle("on");
   $("#exfrom").onchange=e=>{if(!e.target.value)return;EXD[0]=e.target.value;sv();exPaint();re()};
   $("#exto").onchange=e=>{if(!e.target.value)return;EXD[1]=e.target.value;sv();exPaint();re()};
