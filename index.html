@@ -299,6 +299,31 @@ main{contain:layout style}
 .exbar{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:-4px 4px 12px;color:#ffffffcc;font-size:12.5px;font-weight:600;animation:rise .35s both}.exbar.on{display:flex}
 .exbar button{border:1px solid #ffffff40;background:#ffffff1a;color:#fff;border-radius:20px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .exd{margin:-2px 0 12px!important}
+.mxbox{margin:4px 0 14px;border-radius:18px;background:#f6f8fc;border:1.5px solid #e3e8f2;overflow:hidden;transition:background .35s,border-color .35s,box-shadow .35s}.mxbox.on{background:linear-gradient(120deg,#eefaf3,#f3f6ff);border-color:#9fdcb8;box-shadow:0 6px 18px -12px #1f9d55}.mxbox .mxt{margin:0;border:0!important;background:transparent!important;box-shadow:none!important}
+.mxd{display:flex;align-items:center;gap:10px;padding:0 14px 12px 66px;max-height:70px;transition:max-height .35s,opacity .35s,padding .35s}.mxbox:not(.on) .mxd{max-height:0;opacity:0;padding-bottom:0}.mxd span{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}.mxd input{flex:1;max-width:220px;margin:0!important;padding:8px 12px!important;border-radius:12px!important;border:1.5px solid #cfe9da!important;background:#fff!important;font-weight:700;color:var(--navy)}
+.mxt{display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:12px 14px;border-radius:18px;background:#f6f8fc;border:1.5px solid #e3e8f2;cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.mxt:has(input:checked){background:linear-gradient(120deg,#eefaf3,#f3f6ff);border-color:#9fdcb8;box-shadow:0 6px 18px -12px #1f9d55}
+.mxi{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#fff;box-shadow:0 2px 8px -4px #14226b55;transition:transform .35s}
+.mxt:has(input:checked) .mxi{transform:rotate(-8deg) scale(1.06)}
+.mxx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mxx b{color:var(--navy);font-size:15px}.mxx small{color:var(--mu);font-size:12px;line-height:1.3}
+.mxt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.mxs{position:relative;width:54px;height:30px;flex:0 0 54px;border-radius:30px;background:#cfd6e4;transition:background .35s;box-shadow:inset 0 1px 3px #0002}
+.mxs i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .35s cubic-bezier(.4,1.6,.5,1)}
+.mxt input:checked+.mxs{background:linear-gradient(135deg,#1f9d55,#14226b)}
+.mxt input:checked+.mxs i{transform:translateX(24px)}
+.mxt input:focus-visible+.mxs{outline:2px solid #14226b;outline-offset:2px}
+/* ===== Inline voice ===== */
+.vrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mic.on{background:linear-gradient(135deg,#d62027,#a3121a)!important;color:#fff!important;border-color:#d62027!important;box-shadow:0 0 0 0 #d6202766;animation:mpulse 1.3s infinite}
+.mic.on .mdot{background:#fff;box-shadow:0 0 0 3px #ffffff55}
+.mic .mw{display:none;gap:3px;height:14px;align-items:center}.mic.on .mw{display:inline-flex}
+.mic .mw s{display:block;width:3px;height:100%;border-radius:3px;background:#fff;animation:vw .8s ease-in-out infinite}.mic .mw s:nth-child(2){animation-delay:.15s}.mic .mw s:nth-child(3){animation-delay:.3s}.mic .mw s:nth-child(4){animation-delay:.45s}
+@keyframes mpulse{70%{box-shadow:0 0 0 10px #d6202700}100%{box-shadow:0 0 0 0 #d6202700}}
+.vtag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:#eef1ff;color:var(--navy)}
+.vtag.ok{background:#e7f7ee;color:#137a41}.vtag button{border:0;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer}
+.vtag .sp{width:12px;height:12px;border-radius:50%;border:2px solid #14226b44;border-top-color:#14226b;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+textarea.vlisten{border-color:#d62027!important;box-shadow:0 0 0 3px #d620271f!important}
 /* ===== Voice note sheet ===== */
 .mic{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#eef1ff,#e9f7ef)!important;border:1px solid #d6def2!important;color:var(--navy)!important}
 .mdot{width:8px;height:8px;border-radius:50%;background:#d62027;box-shadow:0 0 0 3px #d6202726}
@@ -351,7 +376,7 @@ const STATUS=STAGES.map(x=>x[0]),LBL=Object.fromEntries(STAGES);LBL.New=LBL.Inte
 const fd=d=>d?new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"",ft=d=>d?new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}):"",upd=c=>c.updated_at&&c.created_at&&new Date(c.updated_at)-new Date(c.created_at)>60000;
 const nz=v=>v==="New"?"Interested":v;const DV=(()=>{const C={क:"k",ख:"kh",ग:"g",घ:"gh",ङ:"n",च:"ch",छ:"chh",ज:"j",झ:"jh",ञ:"n",ट:"t",ठ:"th",ड:"d",ढ:"dh",ण:"n",त:"t",थ:"th",द:"d",ध:"dh",न:"n",प:"p",फ:"f",ब:"b",भ:"bh",म:"m",य:"y",र:"r",ल:"l",व:"v",श:"sh",ष:"sh",स:"s",ह:"h",ळ:"l"},V={अ:"a",आ:"aa",इ:"i",ई:"ee",उ:"u",ऊ:"oo",ऋ:"ri",ए:"e",ऐ:"ai",ओ:"o",औ:"au",ऑ:"o"},M={"ा":"a","ि":"i","ी":"ee","ु":"u","ू":"oo","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri","ॉ":"o","ं":"n","ँ":"n","ः":"h"},S="ािीुूेैोौृॉ";
 return t=>t.replace(/[\u0900-\u097F]+/g,w=>{const a=[...w];let o="";for(let i=0;i<a.length;i++){const h=a[i],x=a[i+1];if(h==="़")continue;if(C[h]!==undefined){o+=C[h];if(x==="़")i++;const y=a[i+1];if(y==="्")i++;else if(!(y&&S.includes(y))&&i<a.length-1)o+="a"}else if(V[h])o+=V[h];else if(M[h]!==undefined)o+=M[h];else if(h==="।")o+="."}return o})})();
-const mic=sel=>`<div class="vrow"><button type="button" class="mic" data-t='${sel}'><span class="mdot"></span>🎙️ Speak · Hindi / English</button></div>`;
+const mic=sel=>`<div class="vrow"><button type="button" class="mic" data-t='${sel}'><span class="mdot"></span><span class="ml">🎙️ Speak · Hindi / English</span><span class="mw"><s></s><s></s><s></s><s></s></span></button><span class="vst2"></span></div>`;
 const FIELDS=[["company_name","Company name *"],["customer_name","Customer name"],["designation","Designation"],["mobile","Mobile"],["alternate_mobile","Alt. mobile / WhatsApp"],["email","Email"],["website","Website"],["address","Address"],["city","City"],["state","State"],["country","Country"],["industry","Industry"],["customer_type","Customer type"]];
 const INDUSTRIES=["Doors & Windows","Façade & Glass","Construction & Contractors","Builders & Real Estate","Interiors & Furniture","Packaging & Logistics","Manufacturing & Industrial","Dealer / Trader","Other"];
 const normInd=s=>{if(!s)return"";const t=String(s).toLowerCase(),m=[[/door|window|fenestr|upvc|alumin/,0],[/fa[cç]ade|glass|glaz|cladding|curtain/,1],[/construct|contract|civil|infra|engineer/,2],[/build|real ?estate|develop|propert/,3],[/interior|furniture|carpent|wood|modular|kitchen/,4],[/packag|logistic|courier|warehouse|carton|box/,5],[/manufactur|industr|factory|fabricat|machine|plastic|chemical/,6],[/dealer|trader|distribut|supplier|wholesal|retail|trading/,7]];for(const[r,i]of m)if(r.test(t))return INDUSTRIES[i];return"Other"};
@@ -378,7 +403,7 @@ const cardBlob=(b,d)=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image
 document.addEventListener("click",async e=>{
   const z=e.target.closest(".thumbs img,.tile>img");if(z){const v=document.createElement("div");v.className="zoomv";v.innerHTML=`<img src="${z.src}">`;v.onclick=()=>v.remove();document.body.appendChild(v);return}
   const a=e.target.closest("[data-rot]");if(a){const w=a.closest(".th"),i=+w.dataset.i;RD[i]=(((RD[i]||0)+ +a.dataset.rot)%360+360)%360;w.querySelector("img").src=await rotUrl(RL[i].url,RD[i]);return}
-  const t=e.target.closest("[data-trot]");if(t){const k=t.dataset.ts,f=imgs[k];if(!f)return;const nb=await rotBlob(f.blob,+t.dataset.trot);imgs[k]={blob:nb,url:URL.createObjectURL(nb)};$("#t-"+k).outerHTML=tile(k,k==="front"?"Front side":"Back side",k==="front"?"Required":"Optional")}});
+  const t=e.target.closest("[data-trot]");if(t){const k=t.dataset.ts,f=imgs[k];if(!f)return;const nb=await rotBlob(f.blob,+t.dataset.trot);imgs[k]={blob:nb,url:URL.createObjectURL(nb)};$("#t-"+k).outerHTML=tile(k,k==="front"?"Front side":"Back side",k==="front"?"Required":"Optional");preRead()}});
 
 let DRL=[],PMAP={},IP=null;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isSA=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -629,32 +654,41 @@ async function dash(){const gt=GT;
   <button class="btn r w" onclick="go('up')" style="font-size:18px;min-height:58px">📷 Scan Visiting Card</button><button class="btn g w" onclick="EXPO=true;go('cus')">🎪 My Expo leads</button><div class="sec">Recent cards</div>${c.slice(0,5).map(row).join("")||'<div class="card">No visitors yet. Tap Scan to add the first one.</div>'}`)}
 
 function tile(s,t,sub){const f=imgs[s];return `<div class="tile ${f?"has":""}" id="t-${s}">${f?`<img src="${f.url}"><div class="ov">`:`<div style="font-size:34px">${s==="front"?"🪪":"🔄"}</div><h4>${t}</h4><small>${sub}</small><div>`}${f?`<button type="button" class="mini" data-trot="-90" data-ts="${s}">↺</button><button type="button" class="mini" data-trot="90" data-ts="${s}">↻</button>`:""}<label class="mini o">📷 ${f?"Retake":"Camera"}<input type="file" accept="image/*" capture="environment" data-s="${s}"></label><label class="mini">🖼 Gallery<input type="file" accept="image/*" data-s="${s}"></label></div></div>`}
-function up(){imgs={front:null,back:null};ext={};
+function up(){imgs={front:null,back:null};ext={};PRE=null;
   M(`<div class="card"><h3>Scan Visiting Card</h3><p style="margin:0 0 12px;color:var(--mu);font-size:14px">Add the front. If the card has details on the back too, add the back side as well.<br>💡 You can also <b>press Ctrl+V</b> to paste a screenshot, or drag an image onto a box.</p><div class="tiles">${tile("front","Front side","Required")}${tile("back","Back side","Optional")}</div><button class="btn l w" id="pst" style="margin:0 0 10px">📋 Paste screenshot / copied image</button><button class="btn g w" id="ex" disabled>✨ Extract details with AI</button><button class="btn l w" id="mn">✍️ Enter details manually</button><div id="st" class="err"></div></div>`);
   $("#ex").onclick=extract;$("#mn").onclick=()=>{ext={};verify()};$("#pst").onclick=pasteBtn}
 async function setImg(file,side){if(!$("#t-front"))return;const b=await compress(file);if(!b)return toast("Could not read this image. Try another photo.",1);
-  imgs[side]={blob:b,url:URL.createObjectURL(b)};$("#t-"+side).outerHTML=tile(side,side==="front"?"Front side":"Back side",side==="front"?"Required":"Optional");$("#ex").disabled=!imgs.front;const st=$("#st");if(st)st.textContent=""}
+  imgs[side]={blob:b,url:URL.createObjectURL(b)};$("#t-"+side).outerHTML=tile(side,side==="front"?"Front side":"Back side",side==="front"?"Required":"Optional");$("#ex").disabled=!imgs.front;const st=$("#st");if(st)st.textContent="";preRead()}
 const nextSide=()=>!imgs.front?"front":!imgs.back?"back":"front";
 document.addEventListener("change",async e=>{const i=e.target.closest("input[data-s]");if(!i||!i.files[0])return;const f=i.files[0],s=i.dataset.s;i.value="";await setImg(f,s)});
 document.addEventListener("paste",e=>{if(!$("#t-front"))return;const it=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith("image/"));if(!it)return;e.preventDefault();setImg(it.getAsFile(),nextSide());toast("Image pasted ✓")});
 async function pasteBtn(){try{const items=await navigator.clipboard.read();for(const it of items){const t=it.types.find(x=>x.startsWith("image/"));if(t){const blob=await it.getType(t);await setImg(new File([blob],"paste.png",{type:t}),nextSide());return toast("Image pasted ✓")}}toast("No image found. Take a screenshot or copy an image first.",1)}catch(_){toast("Press Ctrl+V (or long-press → Paste) to paste the image",1)}}
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest(".tile"))e.preventDefault()});
 document.addEventListener("drop",e=>{const t=e.target.closest&&e.target.closest(".tile");if(!t)return;e.preventDefault();const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith("image/"));if(f)setImg(f,t.id==="t-back"?"back":"front")});
-function compress(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1500/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(r,"image/jpeg",.8);URL.revokeObjectURL(i.src)};i.onerror=()=>r(null);i.src=URL.createObjectURL(f)})}
+function compress(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(i,0,0,c.width,c.height);c.toBlob(r,"image/jpeg",.74);URL.revokeObjectURL(i.src)};i.onerror=()=>r(null);i.src=URL.createObjectURL(f)})}
 const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(b)});
-async function extract(){const st=$("#st"),bt=$("#ex");st.style.color="var(--navy)";st.textContent="Reading the card / form…";bt.disabled=true;
-  try{const{data:{session}}=await sb.auth.getSession(),list=[imgs.front,imgs.back].filter(Boolean);
-    const images=await Promise.all(list.map(async x=>({data:await b64(x.blob),mime:"image/jpeg"})));
-    const r=await fetch(EXTRACT_URL,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token,apikey:SUPABASE_ANON_KEY},body:JSON.stringify({images})});
-    if(!r.ok){let m="";try{const j=await r.json();m=j.error||j.message||j.msg||""}catch(_){}throw new Error("Extraction failed ("+r.status+")"+(m?": "+m+(/Not allowed|Member/.test(m)?"":""):""))}ext=await r.json();verify()}
-  catch(e){st.style.color="var(--red)";st.innerHTML=`${esc(e.message)}. Retake the photo or <a href="#" onclick="ext={};verify();return false">enter details manually</a>.`;bt.disabled=false}}
+/* Fast scan: the AI starts reading as soon as a photo is added, so the result is usually ready when "Extract" is tapped */
+let PRE=null;
+function readNow(list){const key=list.map(x=>x.url).join("|");if(PRE&&PRE.key===key)return PRE.p;
+  const p=(async()=>{const[{data:{session}},images]=await Promise.all([sb.auth.getSession(),Promise.all(list.map(async x=>({data:await b64(x.blob),mime:"image/jpeg"})))]);
+    let r;for(let a=0;a<2;a++){r=await fetch(EXTRACT_URL,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token,apikey:SUPABASE_ANON_KEY},body:JSON.stringify({images})}).catch(()=>null);if(r)break}
+    if(!r)throw new Error("No internet connection");
+    if(!r.ok){let m="";try{const j=await r.json();m=j.error||j.message||j.msg||""}catch(_){}throw new Error("Extraction failed ("+r.status+")"+(m?": "+m:""))}
+    return r.json()})();
+  p.catch(()=>{});PRE={key,p};return p}
+function preRead(){if(!imgs.front)return;clearTimeout(preRead.t);preRead.t=setTimeout(()=>{if(imgs.front)readNow([imgs.front,imgs.back].filter(Boolean))},600)}
+async function extract(){const st=$("#st"),bt=$("#ex");clearTimeout(preRead.t);st.style.color="var(--navy)";bt.disabled=true;
+  const msgs=["📤 Sending photo…","🔍 Reading the card…","✍️ Filling the details…","⏳ Almost done…"];let n=0;st.textContent=msgs[0];const tk=setInterval(()=>{n=Math.min(n+1,msgs.length-1);if($("#st"))st.textContent=msgs[n]},1500);
+  try{const list=[imgs.front,imgs.back].filter(Boolean);let res;try{res=await readNow(list)}catch(e){PRE=null;res=await readNow(list)}
+    ext=res;clearInterval(tk);verify()}
+  catch(e){clearInterval(tk);PRE=null;st.style.color="var(--red)";st.innerHTML=`${esc(e.message)}. Retake the photo or <a href="#" onclick="ext={};verify();return false">enter details manually</a>.`;bt.disabled=false}}
 
-function form(c,pr){const mx=c.met_at_expo!=null?!!c.met_at_expo:c.created_at?inExpo(c.created_at):today()<=EXPO_TAG_UNTIL;return `<div class="chips mexw"><label><input type="checkbox" id="mex" ${mx?"checked":""}><span>🎪 Met at Expo (${exTxt()})</span></label><small>Tick this even if you enter the customer later</small></div><div class="f2">${FIELDS.map(([k,l])=>k==="industry"?`<div><label>${l}</label><select data-k="industry"><option value="">Select…</option>${INDUSTRIES.map(i=>`<option ${i===normInd(c.industry)?"selected":""}>${i}</option>`).join("")}</select></div>`:`<div class="fl${k==="company_name"?" req":""}"><input data-k="${k}" value="${esc(c[k])}" placeholder=" "><label>${l}</label></div>`).join("")}</div>
+function form(c,pr){const mx=c.met_at_expo!=null?!!c.met_at_expo:c.created_at?inExpo(c.created_at):today()<=EXPO_TAG_UNTIL;return `<div class="mxbox${mx?" on":""}" id="mxbox"><label class="mxt"><span class="mxi">🎪</span><span class="mxx"><b>Met at Expo</b><small>Expo ${exTxt()} · turn on even if you add the customer later</small></span><input type="checkbox" id="mex" ${mx?"checked":""} onchange="this.closest('.mxbox').classList.toggle('on',this.checked);const d=document.getElementById('mexd');if(d)d.disabled=!this.checked"><span class="mxs"><i></i></span></label><div class="mxd"><span>📅 Met on</span><input type="date" id="mexd" value="${exDefDay(c)}" ${mx?"":"disabled"}></div></div><div class="f2">${FIELDS.map(([k,l])=>k==="industry"?`<div><label>${l}</label><select data-k="industry"><option value="">Select…</option>${INDUSTRIES.map(i=>`<option ${i===normInd(c.industry)?"selected":""}>${i}</option>`).join("")}</select></div>`:`<div class="fl${k==="company_name"?" req":""}"><input data-k="${k}" value="${esc(c[k])}" placeholder=" "><label>${l}</label></div>`).join("")}</div>
 <label>Interested products</label><div class="chips" id="pr">${PRODUCTS.map(p=>`<label><input type="checkbox" value="${p}" ${pr.includes(p)?"checked":""}><span>${PICO[p]||""} ${p}</span></label>`).join("")}</div>
 <label>Customer requirements</label><textarea data-k="requirements" rows="2">${esc(c.requirements)}</textarea>${mic('[data-k="requirements"]')}
 <div class="f2"><div class="fl"><input data-k="business_potential" value="${esc(c.business_potential)}" placeholder=" "><label>Estimated business potential</label></div><div><label>Lead status</label><select data-k="lead_status">${STAGES.map(([v,l])=>`<option value="${v}" ${v===nz(c.lead_status||"Interested")?"selected":""}>${l}</option>`).join("")}</select></div><div><label>Next follow-up date</label><input type="date" data-k="next_followup_date" value="${c.next_followup_date||""}"></div></div>
 <label>Remarks</label><textarea data-k="remarks" rows="3">${esc(c.remarks)}</textarea>${mic('[data-k="remarks"]')}`}
-const needCo=v=>{if(v.company_name&&String(v.company_name).trim())return true;toast("Company name is required",1);const i=document.querySelector('[data-k="company_name"]');if(i){i.focus();i.scrollIntoView({block:"center",behavior:"smooth"});const f=i.closest(".fl");f&&f.classList.add("bad");setTimeout(()=>f&&f.classList.remove("bad"),1800)}return false};const read=()=>{const o={};document.querySelectorAll("[data-k]").forEach(e=>o[e.dataset.k]=e.value.trim()||null);const m=$("#mex");if(m&&EXCOL)o.met_at_expo=m.checked;return o},prods=()=>[...document.querySelectorAll("#pr input:checked")].map(x=>x.value);
+const needCo=v=>{if(v.company_name&&String(v.company_name).trim())return true;toast("Company name is required",1);const i=document.querySelector('[data-k="company_name"]');if(i){i.focus();i.scrollIntoView({block:"center",behavior:"smooth"});const f=i.closest(".fl");f&&f.classList.add("bad");setTimeout(()=>f&&f.classList.remove("bad"),1800)}return false};const read=()=>{const o={};document.querySelectorAll("[data-k]").forEach(e=>o[e.dataset.k]=e.value.trim()||null);const m=$("#mex");if(m&&EXCOL)o.met_at_expo=m.checked;const md=$("#mexd");if(m&&md&&EXDCOL)o.expo_met_on=m.checked&&md.value?md.value:null;return o},prods=()=>[...document.querySelectorAll("#pr input:checked")].map(x=>x.value);
 
 const rotUrl=(u,d)=>new Promise(r=>{d=((+d||0)%360+360)%360;if(!d)return r(u);const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),q=d%180;c.width=q?i.height:i.width;c.height=q?i.width:i.height;const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(d*Math.PI/180);x.drawImage(i,-i.width/2,-i.height/2);r(c.toDataURL("image/jpeg",.8))};i.onerror=()=>r(u);i.src=u});
 async function verify(){ext.industry=normInd(ext.industry)||null;
@@ -688,7 +722,9 @@ const ist=d=>new Date(d+"T00:00:00+05:30"),exRange=()=>{let[a,b]=EXD;if(a>b)[a,b
 let EXCOL=true;const EXPO_TAG_UNTIL="2026-12-31";
 const inExpo=d=>{const[f,t]=exRange(),x=new Date(d).toISOString();return x>=f&&x<t};
 const expoQ=q=>{if(!EXPO)return q;const[f,t]=exRange();return EXCOL?q.or(`and(created_at.gte.${f},created_at.lt.${t}),met_at_expo.is.true`):q.gte("created_at",f).lt("created_at",t)};
-async function sbw(fn,v){let r=await fn(v);if(r.error&&/met_at_expo/.test(r.error.message||"")){EXCOL=false;const{met_at_expo,...w}=v;r=await fn(w)}return r}
+async function sbw(fn,v){let r=await fn(v);for(let n=0;n<2&&r.error;n++){const m=r.error.message||"";const k=/expo_met_on/.test(m)?"expo_met_on":/met_at_expo/.test(m)?"met_at_expo":"";if(!k||!(k in v))break;if(k==="met_at_expo")EXCOL=false;else EXDCOL=false;const{[k]:_,...w}=v;v=w;r=await fn(v)}return r}
+let EXDCOL=true;const ymdIST=d=>new Date(new Date(d).getTime()+19800000).toISOString().slice(0,10);
+const exDefDay=c=>{if(c.expo_met_on)return String(c.expo_met_on).slice(0,10);if(c.created_at&&inExpo(c.created_at))return ymdIST(c.created_at);let[a,b]=EXD;if(a>b)[a,b]=[b,a];const t=ymdIST(Date.now());return t>=a&&t<=b?t:a};
 const dS=d=>ist(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"}),exTxt=()=>{let[a,b]=EXD;if(a>b)[a,b]=[b,a];return a===b?dS(a):dS(a)+" – "+dS(b)};
 const exUI=()=>`<div class="seg ${EXPO?"on":""}" id="exw" role="tablist"><i class="sgi"></i><button type="button" class="sg" data-ex="0" role="tab"><span>👥</span>All customers</button><button type="button" class="sg" data-ex="1" role="tab"><span>🎪</span>Expo leads<em id="exc"></em></button></div><div class="exbar" id="exbar"><span id="exs"></span>${EXPO_EDIT?'<button type="button" id="exe">📅 Change dates</button>':""}</div>${EXPO_EDIT?`<div class="exd" id="exd"><label>From<input type="date" id="exfrom"></label><label>To<input type="date" id="exto"></label><button type="button" class="exr" id="exr">↺ Expo dates</button></div>`:""}`;
 function exPaint(n){const w=$("#exw");if(!w)return;w.classList.toggle("on",EXPO);w.querySelectorAll(".sg").forEach(b=>{const a=(b.dataset.ex==="1")===EXPO;b.classList.toggle("act",a);b.setAttribute("aria-selected",a)});
@@ -801,34 +837,42 @@ async function adm(){const gt=GT;DRL.length=0;const[{data:c0=[]},{data:pr0=[]},{
   <div class="cols">${box("Salesperson-wise customers",l.map(r=>[r.full_name,r.total]),6,n=>c.filter(x=>(x.expo_salespeople||{}).full_name===n),"Salesperson")}${box("Product-wise interest",cnt(pr,x=>x.product),6,n=>{const s=new Set(pr.filter(p=>p.product===n).map(p=>p.customer_id));return c.filter(x=>s.has(x.id))},"Product")}${box("Industry-wise",cnt(c,x=>normInd(x.industry)),6,n=>c.filter(x=>(normInd(x.industry)||"Not specified")===n),"Industry")}${box("City-wise",cnt(c,city),6,n=>c.filter(x=>(city(x)||"Not specified")===n),"City")}</div>`)}
 
 
-/* ===== Voice notes: Hindi / English / Hinglish → professional English ===== */
-const VOICE_URL=SUPABASE_URL+"/functions/v1/expo-voice";let VS=null;
-window.stopVoice=()=>{if(VS){VS.dead=true;VS.stopped=true;try{VS.rec&&VS.rec.abort()}catch(_){}VS=null}};
-document.addEventListener("click",e=>{const b=e.target.closest(".mic");if(!b)return;const t=document.querySelector(b.dataset.t);if(t)voiceOpen(t)});
-function voiceOpen(target){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* ===== Voice notes (inline): words go straight into the box while speaking; English replaces it automatically ===== */
+const VOICE_URL=SUPABASE_URL+"/functions/v1/expo-extract";let VS=null;
+window.stopVoice=()=>{if(VS){const S=VS;S.stopped=true;try{S.rec&&S.rec.stop()}catch(_){}}};
+document.addEventListener("click",e=>{const b=e.target.closest(".mic");if(!b)return;e.preventDefault();
+  if(VS&&VS.btn===b){window.stopVoice();return}
+  if(VS){window.stopVoice();return}
+  const t=document.querySelector(b.dataset.t);if(t)voiceStart(t,b)});
+function voiceStart(t,b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR)return toast("Voice typing works in Chrome (Android / computer) or Safari (iPhone / iPad).",1);
-  openSheet("🎙️ Voice note",`<div class="sh-b vb"><div class="vorb" id="vorb"><i></i><i></i><i></i><b>🎙️</b></div><div class="vwave" id="vwave"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="vst" id="vst">Listening… speak in Hindi, English or both</div><div class="vlive" id="vlive"><span class="ph">Your words will appear here as you speak…</span></div><div id="vres" class="vres"></div></div><div class="qbar" id="vbar"><button type="button" class="btn r" id="vstop">⏹ Done speaking</button></div>`,"Hindi · English · Hinglish → clean English note");
-  const S=VS={t:target,base:"",cur:"",stopped:false,dead:false,n:0};
-  const live=(fin,int)=>{const l=$("#vlive");if(!l)return;const a=DV((S.base+" "+fin).trim()),c=DV(int||"");l.innerHTML=a||c?esc(a)+(c?` <span class="int">${esc(c)}</span>`:""):'<span class="ph">Your words will appear here as you speak…</span>'};
+  const tag=b.parentNode.querySelector(".vst2"),lab=b.querySelector(".ml");
+  const pre=t.value.replace(/\s+$/,""),sep=pre?"\n":"";
+  const S=VS={t,b,base:"",cur:"",stopped:false,n:0,heard:false};
+  const show=(int)=>{const txt=DV((S.base+" "+S.cur+" "+(int||"")).replace(/\s+/g," ").trim());t.value=pre+(txt?sep+txt:"");t.scrollTop=t.scrollHeight};
+  let quiet;const arm=()=>{clearTimeout(quiet);quiet=setTimeout(()=>{if(S.heard)window.stopVoice()},2500)};
+  b.classList.add("on");lab.textContent="Listening… tap to stop";t.classList.add("vlisten");tag.innerHTML="";
   const start=()=>{const r=new SR();S.rec=r;r.lang="hi-IN";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
-    r.onresult=ev=>{let fin="",int="";for(let i=0;i<ev.results.length;i++){const x=ev.results[i][0].transcript.trim();if(ev.results[i].isFinal)fin=fin&&x.startsWith(fin)?x:(fin?fin+" "+x:x);else int+=" "+x}S.cur=fin;live(fin,int.trim())};
+    r.onresult=ev=>{let fin="",int="";for(let i=0;i<ev.results.length;i++){const x=ev.results[i][0].transcript.trim();if(ev.results[i].isFinal)fin=fin&&x.startsWith(fin)?x:(fin?fin+" "+x:x);else int+=" "+x}
+      S.cur=fin;S.heard=true;show(int.trim());arm()};
     r.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){toast("Please allow the microphone for this site",1);S.stopped=true}};
-    r.onend=()=>{if(S.dead)return;S.base=(S.base+" "+S.cur).trim();S.cur="";if(!S.stopped&&S.n<30){S.n++;try{start()}catch(_){finish()}}else finish()};
-    try{r.start()}catch(_){}};
-  $("#vstop").onclick=()=>{S.stopped=true;$("#vstop").disabled=true;$("#vstop").textContent="Finishing…";try{S.rec.stop()}catch(_){finish()}};
-  const put=txt=>{txt=String(txt||"").trim();if(!txt)return;const t=S.t;t.value=(t.value?t.value.replace(/\s+$/,"")+"\n":"")+txt;t.dispatchEvent(new Event("input",{bubbles:true}));closeSheet();toast("Voice note added ✓")};
-  async function finish(){if(S.done||S.dead)return;S.done=true;const raw=S.base.trim(),o=$("#vorb"),w=$("#vwave");o&&o.classList.add("idle");w&&w.classList.add("idle");
-    const bar=$("#vbar"),st=$("#vst"),res=$("#vres");if(!bar)return;
-    if(!raw){st.textContent="Didn't catch that. Try again a little closer to the phone.";bar.innerHTML=`<button type="button" class="btn r" id="vagain">🎙️ Speak again</button>`;$("#vagain").onclick=()=>voiceOpen(S.t);return}
-    const spoken=DV(raw);$("#vlive").classList.add("hide");st.textContent="✨ Making it a clear English note…";res.innerHTML='<div class="vsk"></div><div class="vsk s"></div>';bar.innerHTML="";
-    let en="",hi=spoken;try{const j=await polish(raw);en=j.english||"";hi=j.hinglish||spoken}catch(_){}
-    if(S.dead)return;
-    st.textContent=en?"Done ✓ Check it and add it to the note":"Here is what you said";
-    res.innerHTML=(en?`<div class="vcard pro"><h5>✨ Professional English</h5><textarea id="ven" rows="3">${esc(en)}</textarea></div>`:"")+`<div class="vcard"><h5>🗣️ As spoken${en?"":" (Hinglish)"}</h5><textarea id="vhi" rows="3">${esc(hi)}</textarea></div>${en?"":'<small class="vnote">The English version needs the <b>expo-voice</b> function in Supabase.</small>'}`;
-    bar.innerHTML=(en?`<button type="button" class="btn g" id="vuse">✅ Use English</button>`:"")+`<button type="button" class="btn ${en?"l":"g"}" id="vusehi">${en?"Use as spoken":"✅ Use this"}</button><button type="button" class="btn l" id="vagain">🎙️ Again</button>`;
-    if(en)$("#vuse").onclick=()=>put($("#ven").value);$("#vusehi").onclick=()=>put($("#vhi").value);$("#vagain").onclick=()=>voiceOpen(S.t)}
+    r.onend=()=>{S.base=(S.base+" "+S.cur).trim();S.cur="";show("");if(!S.stopped&&S.n<30){S.n++;try{start()}catch(_){done()}}else done()};
+    try{r.start()}catch(_){done()}};
+  arm();setTimeout(()=>{if(!S.heard&&VS===S)window.stopVoice()},8000);
+  async function done(){if(S.fin)return;S.fin=1;clearTimeout(quiet);if(VS===S)VS=null;
+    b.classList.remove("on");lab.textContent="🎙️ Speak · Hindi / English";t.classList.remove("vlisten");
+    const raw=S.base.trim();if(!raw){t.value=pre;tag.innerHTML='<span class="vtag">Didn\'t catch that, tap 🎙️ and try again</span>';return}
+    const spoken=DV(raw);t.value=pre+sep+spoken;t.dispatchEvent(new Event("input",{bubbles:true}));
+    tag.innerHTML='<span class="vtag"><span class="sp"></span>Making it English…</span>';
+    let en="";try{en=((await polish(raw)).english||"").trim()}catch(_){}
+    if(!en){tag.innerHTML='<span class="vtag ok">✓ Added as spoken</span>';return}
+    if(t.value!==pre+sep+spoken){tag.innerHTML='<span class="vtag ok">✓ Added as spoken</span>';return}
+    t.value=pre+sep+en;t.dispatchEvent(new Event("input",{bubbles:true}));
+    tag.innerHTML='<span class="vtag ok">✨ Changed to English <button type="button">↺ Keep as spoken</button></span>';
+    tag.querySelector("button").onclick=()=>{if(t.value===pre+sep+en){t.value=pre+sep+spoken;t.dispatchEvent(new Event("input",{bubbles:true}))}tag.innerHTML='<span class="vtag ok">✓ Kept as spoken</span>'}}
   start()}
-async function polish(text){const{data:{session}}=await sb.auth.getSession(),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+async function polish(text){const{data:{session}}=await sb.auth.getSession(),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
   try{const r=await fetch(VOICE_URL,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token,apikey:SUPABASE_ANON_KEY},body:JSON.stringify({text})});if(!r.ok)throw new Error("voice "+r.status);return await r.json()}finally{clearTimeout(tm)}}
+
 init();
 </script></body></html>
