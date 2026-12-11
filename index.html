@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07090f"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2a2d34"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SELMEX Expo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="application-name" content="SELMEX Expo"><meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>SELMEX Expo CRM</title>
@@ -582,7 +582,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:40px;background:#ff
    v9 PREMIUM DARK GLASS (CRED / Apple dark style). Overrides v8.
    Only looks + motion. No feature or flow changes.
    ================================================================ */
-:root{color-scheme:dark;--bg:#07090f;--sf:#10141f;--sf2:#151a28;--gl:rgba(255,255,255,.045);--gl2:rgba(255,255,255,.07);--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.13);--tx:#f3f5fb;--mu:#8d95ab;--navy:#c3ccff;--nv50:rgba(124,140,255,.14);--red:#ff3b4a;--green:#2fe39a;--dg:#2fe39a;--vio:#7c8cff;--gold:#f7c75a;--sh1:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px #000;--sh2:0 1px 0 rgba(255,255,255,.06) inset,0 24px 50px -20px #000,0 0 0 1px rgba(124,140,255,.18);--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{color-scheme:dark;--bg:#2a2d34;--sf:#33363e;--sf2:#3a3d46;--gl:rgba(255,255,255,.045);--gl2:rgba(255,255,255,.07);--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.13);--tx:#f3f5fb;--mu:#b4bac7;--navy:#c3ccff;--nv50:rgba(124,140,255,.14);--red:#ff3b4a;--green:#2fe39a;--dg:#2fe39a;--vio:#7c8cff;--gold:#f7c75a;--sh1:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.4);--sh2:0 1px 0 rgba(255,255,255,.06) inset,0 24px 50px -20px rgba(0,0,0,.4),0 0 0 1px rgba(124,140,255,.18);--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 html{background:var(--bg)}
 body{background:var(--bg)!important;color:var(--tx)}
 body::before{display:block!important;content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;transform:translateZ(0);
@@ -594,7 +594,7 @@ h3,main>h3,.lbt,.lbh h3,.gh,.sh-h h3,.item.cr .co,.lbc .mid b,.st3 b,.stat b,.mx
 a{color:#aab6ff}
 
 /* ---------- header (glass) ---------- */
-.top{background:rgba(7,9,15,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px)!important;backdrop-filter:saturate(1.6) blur(18px)!important;border-bottom:1px solid var(--bd)!important;box-shadow:none;transition:padding .3s var(--ease)}
+.top{background:rgba(46,49,57,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px)!important;backdrop-filter:saturate(1.6) blur(18px)!important;border-bottom:1px solid var(--bd)!important;box-shadow:none;transition:padding .3s var(--ease)}
 .top img{background:#fff!important;padding:4px 10px!important;border-radius:12px!important;height:36px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .top.sm{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
 .who b{color:var(--tx)!important}
@@ -609,7 +609,7 @@ a{color:#aab6ff}
 .card{position:relative}
 
 /* ---------- hero ---------- */
-.hero2{background:radial-gradient(120% 140% at 100% 0%,rgba(124,140,255,.55),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,59,74,.38),transparent 60%),linear-gradient(135deg,#141a33,#0b0f1c)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 30px 60px -30px rgba(124,140,255,.6)!important;overflow:hidden}
+.hero2{background:radial-gradient(120% 140% at 100% 0%,rgba(124,140,255,.55),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,59,74,.38),transparent 60%),linear-gradient(135deg,#4a5072,#30333c)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 30px 60px -30px rgba(124,140,255,.6)!important;overflow:hidden}
 .hero2::after{border:0!important;width:60%!important;height:220%!important;right:auto!important;left:-70%;top:-60%!important;border-radius:0!important;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent)!important;transform:rotate(18deg);animation:sheen 6s var(--ease) 1s infinite}
 @keyframes sheen{0%{left:-70%}45%,100%{left:130%}}
 .hero2::before{display:none}
@@ -627,7 +627,7 @@ a{color:#aab6ff}
 .stat::after{display:block!important;content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 70%,#fff),transparent)!important;opacity:.7;top:auto;width:auto}
 
 /* ---------- buttons ---------- */
-.btn{background:linear-gradient(180deg,#2a3152,#1a2038)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 24px -14px #000!important;position:relative;overflow:hidden}
+.btn{background:linear-gradient(180deg,#555b70,#43475a)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 24px -14px #000!important;position:relative;overflow:hidden}
 .btn.r{background:linear-gradient(180deg,#ff5561,#e11d2e)!important;border-color:rgba(255,120,130,.4)!important;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -12px rgba(255,59,74,.65)!important}
 .btn.g{background:linear-gradient(180deg,#3ff0aa,#14c07c)!important;color:#04150d!important;border-color:rgba(120,255,200,.4)!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 30px -12px rgba(47,227,154,.55)!important}
 .btn.l{background:var(--gl)!important;color:var(--tx)!important;border:1px solid var(--bd2)!important;box-shadow:none!important}
@@ -640,18 +640,18 @@ a.btn[style*="25a244"]{background:linear-gradient(180deg,#3ff0aa,#14c07c)!import
 /* ---------- inputs ---------- */
 input,select,textarea{background-color:rgba(255,255,255,.04)!important;border:1px solid var(--bd2)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)}
 input:focus,select:focus,textarea:focus{border-color:rgba(124,140,255,.8)!important;box-shadow:0 0 0 4px rgba(124,140,255,.18),0 0 24px -6px rgba(124,140,255,.6)!important;background-color:rgba(255,255,255,.06)!important}
-input::placeholder,textarea::placeholder{color:#6d7590!important;-webkit-text-fill-color:#6d7590}
+input::placeholder,textarea::placeholder{color:#9aa1b0!important;-webkit-text-fill-color:#9aa1b0}
 #q{background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d95ab' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px 50%/19px no-repeat!important}
 select{background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d95ab' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat!important}
-option{background:#151a28;color:var(--tx)}
+option{background:#3a3d46;color:var(--tx)}
 .fl.req input{border-color:rgba(255,59,74,.45)!important;background:rgba(255,59,74,.05)!important}.fl.req label{color:#ff7a84!important}
 .fl label{color:var(--mu)}.fl input:focus+label,.fl input:not(:placeholder-shown)+label{color:#aab6ff!important}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
 
 /* ---------- chips / steps ---------- */
-.chips span{background:rgba(255,255,255,.04)!important;border:1px solid var(--bd2)!important;color:#d6dbea!important}
+.chips span{background:rgba(255,255,255,.04)!important;border:1px solid var(--bd2)!important;color:#e3e6ee!important}
 .chips input:checked+span{background:linear-gradient(135deg,#7c8cff,#5865f2)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(124,140,255,.9)!important}
-.step{background:rgba(255,255,255,.04)!important;border:1px solid var(--bd2)!important;color:#d6dbea!important}
+.step{background:rgba(255,255,255,.04)!important;border:1px solid var(--bd2)!important;color:#e3e6ee!important}
 .step.on{background:linear-gradient(135deg,#7c8cff,#5865f2)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(124,140,255,.9)}
 .step.done{background:rgba(47,227,154,.1)!important;border-color:rgba(47,227,154,.35)!important;color:var(--green)!important}
 
@@ -680,7 +680,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
 .gh span{background:rgba(124,140,255,.16)!important;color:#c3ccff!important}
 
 /* ---------- admin charts ---------- */
-.dn i{background:#0d111b!important;box-shadow:inset 0 0 0 1px var(--bd)!important;color:var(--tx)!important}
+.dn i{background:#2e3138!important;box-shadow:inset 0 0 0 1px var(--bd)!important;color:var(--tx)!important}
 .dn{filter:drop-shadow(0 0 14px rgba(124,140,255,.35))}
 .rk+.rk,.hide .rk:first-child,.bhd{border-color:var(--bd)!important}
 .rk .nm{color:var(--tx)!important}.rk b{background:color-mix(in srgb,var(--c) 18%,transparent)!important;color:color-mix(in srgb,var(--c) 55%,#fff)!important}
@@ -690,9 +690,9 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
 .sk{background:linear-gradient(100deg,rgba(255,255,255,.04) 20%,rgba(255,255,255,.09) 40%,rgba(255,255,255,.04) 60%)!important;background-size:220% 100%!important}
 
 /* ---------- bottom nav (glass) ---------- */
-.nav{background:rgba(16,20,31,.72)!important;-webkit-backdrop-filter:saturate(1.8) blur(22px)!important;backdrop-filter:saturate(1.8) blur(22px)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 20px 50px -14px #000,0 1px 0 rgba(255,255,255,.08) inset!important}
+.nav{background:rgba(66,70,80,.7)!important;-webkit-backdrop-filter:saturate(1.8) blur(22px)!important;backdrop-filter:saturate(1.8) blur(22px)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 20px 50px -14px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.08) inset!important}
 .nav::before{background:linear-gradient(135deg,rgba(124,140,255,.28),rgba(124,140,255,.1))!important;box-shadow:0 0 0 1px rgba(124,140,255,.35) inset,0 0 22px -4px rgba(124,140,255,.6)}
-.nav button{color:#7a8299!important}
+.nav button{color:#b9bfcb!important}
 .nav .on{color:#fff!important}
 .nav .on i{filter:drop-shadow(0 0 8px rgba(124,140,255,.9))}
 .nav .fab{color:#ff7a84!important}
@@ -702,16 +702,16 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
 @keyframes fabRing{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
 
 /* ---------- toast ---------- */
-#toast{background:rgba(21,26,40,.92)!important;border:1px solid var(--bd2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}#toast.bad{background:rgba(120,14,24,.95)!important}
+#toast{background:rgba(70,74,84,.94)!important;border:1px solid var(--bd2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}#toast.bad{background:rgba(120,14,24,.95)!important}
 
 /* ---------- sheets ---------- */
-.sheet-bg{background:rgba(0,0,0,.6)!important}
-.sheet{background:linear-gradient(180deg,#141927,#0b0e17)!important;border:1px solid var(--bd);border-bottom:0}
+.sheet-bg{background:rgba(20,22,27,.5)!important}
+.sheet{background:linear-gradient(180deg,#41444e,#2f3239)!important;border:1px solid var(--bd);border-bottom:0}
 .sheet::before{background:rgba(255,255,255,.2)}
 .sh-h small{color:var(--mu)}
 .sh-x{background:var(--gl)!important;border:1px solid var(--bd)!important;color:var(--tx)!important}
-.qbar{background:rgba(11,14,23,.95)!important;border-top:1px solid var(--bd)!important}
-.pc{background:rgba(255,255,255,.06)!important;color:#d6dbea}
+.qbar{background:rgba(48,51,59,.96)!important;border-top:1px solid var(--bd)!important}
+.pc{background:rgba(255,255,255,.06)!important;color:#e3e6ee}
 #qtot>div{color:var(--tx)!important}#qtot b{color:var(--tx)!important}#qtot .gt{background:linear-gradient(135deg,#5865f2,#7c8cff)!important}
 .qx{background:rgba(255,59,74,.15)!important;color:#ff7a84!important}
 .qa b,.qh b,.sc h4,.sc .l b{color:var(--tx)!important}
@@ -730,7 +730,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
 .xs em{background:var(--green)!important;color:#04150d!important;box-shadow:0 0 18px rgba(47,227,154,.6)!important}
 .xs-sw{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)!important}
 .xs.on .xs-sw{background:linear-gradient(135deg,#3ff0aa,#14c07c)!important;box-shadow:0 0 22px rgba(47,227,154,.55)!important}
-.xs-sw i{background:#fff!important;color:#151a28!important}
+.xs-sw i{background:#fff!important;color:#3a3d46!important}
 .xs.on .xs-sw u:nth-of-type(2){color:#04150d!important}
 .xs .exbar{border-top-color:var(--bd)!important;color:var(--mu)!important}
 .exbar button{background:var(--gl)!important;border:1px solid var(--bd2)!important;color:var(--tx)!important}
@@ -755,14 +755,14 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
 textarea.vlisten{border-color:rgba(255,59,74,.7)!important;box-shadow:0 0 0 4px rgba(255,59,74,.15),0 0 24px -6px rgba(255,59,74,.6)!important}
 
 /* ---------- detail arrows / misc ---------- */
-.dnav.dl,.dnav.dr{background:rgba(21,26,40,.85)!important;color:#fff!important;border:1px solid var(--bd2)!important}
+.dnav.dl,.dnav.dr{background:rgba(70,74,84,.92)!important;color:#fff!important;border:1px solid var(--bd2)!important}
 .inst-l{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.2)!important;color:var(--tx)!important}
 .zoomv{background:rgba(0,0,0,.92)}
 
 /* ---------- login ---------- */
 .lg2{background:var(--bg)!important}
 .lg2-l{background:radial-gradient(60% 50% at 90% 0%,rgba(124,140,255,.35),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(255,59,74,.25),transparent 70%)!important}
-.lg2-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(124,140,255,.15)!important}
+.lg2-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 1px rgba(124,140,255,.15)!important}
 .lg2-card h2{color:var(--tx)!important}.lg2-card>p,.lg2-f{color:var(--mu)!important}
 .fl input,.fl input#p,.fl input#e{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;caret-color:#aab6ff}
 #eye{background:rgba(255,255,255,.08)!important;color:var(--tx)!important}
@@ -783,6 +783,217 @@ main{animation:pgIn9 .45s var(--ease) both}
 .stat b{animation:numPop .7s var(--spring) both;animation-delay:calc(var(--d,0)*60ms + .15s)}
 @keyframes numPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.hero2::after,.nav .fab i::after,.hero2 small::before{animation:none!important}}
+/* ================================================================
+   v10 APPLE LIQUID GLASS + SPRING MOTION (on top of v9 dark)
+   ================================================================ */
+@property --ha{syntax:'<number>';inherits:false;initial-value:0}
+:root{--glass:rgba(255,255,255,.055);--glass-hi:rgba(255,255,255,.09);--edge:rgba(255,255,255,.14);--spec:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(255,255,255,.03);--sp1:cubic-bezier(.32,1.42,.48,1);--sp2:cubic-bezier(.25,1.25,.4,1);--out:cubic-bezier(.16,1,.3,1)}
+html,body{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.01em}
+button,a,input,select,textarea,label{touch-action:manipulation}
+body::before{background:var(--bg)!important}
+
+/* ---------- living background (soft colour lights moving slowly; cheap: transform only) ---------- */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.bgfx i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;will-change:transform;opacity:.9}
+.bgfx i:nth-child(1){left:-25vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(124,140,255,.38),rgba(124,140,255,0));animation:drift1 26s ease-in-out infinite alternate}
+.bgfx i:nth-child(2){right:-30vmax;top:20vh;background:radial-gradient(closest-side,rgba(255,59,74,.24),rgba(255,59,74,0));animation:drift2 32s ease-in-out infinite alternate}
+.bgfx i:nth-child(3){left:-10vmax;bottom:-40vmax;background:radial-gradient(closest-side,rgba(47,227,154,.2),rgba(47,227,154,0));animation:drift3 29s ease-in-out infinite alternate}
+.bgfx i:nth-child(4){right:-20vmax;bottom:-25vmax;width:55vmax;height:55vmax;background:radial-gradient(closest-side,rgba(192,132,252,.2),rgba(192,132,252,0));animation:drift1 36s ease-in-out -8s infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(18vw,22vh,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-22vw,-14vh,0) scale(.9)}}
+@keyframes drift3{to{transform:translate3d(20vw,-18vh,0) scale(1.1)}}
+
+/* ---------- Apple glass material ---------- */
+.card,.item,.stat,.lbc,.sc,.qi,.xs,.vcard,.vlive,.mxbox,.dts,.tile.has,.exd{
+ background:radial-gradient(120% 90% at var(--mx,30%) var(--my,0%),rgba(255,255,255,calc(.04 + .2*var(--ha))),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 55%,rgba(255,255,255,.04))!important;
+ border:1px solid rgba(255,255,255,.1)!important;
+ box-shadow:var(--spec),0 18px 40px -22px rgba(0,0,0,.4)!important;
+ transition:--ha .5s var(--out),transform .5s var(--sp2),box-shadow .35s,border-color .35s!important}
+.pressing{--ha:1;transition:--ha .12s,transform .12s ease-out,box-shadow .2s!important}
+/* real backdrop blur on the few big glass panes (kept off long lists so scrolling stays 60fps) */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .card,.stat,.xs,.mxbox,.lbc.t0,.vcard,.vlive,.sc{-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+}
+.card::before,.stat::before{display:block!important;background:linear-gradient(150deg,rgba(255,255,255,.35),rgba(255,255,255,.04) 30%,transparent 55%,rgba(255,255,255,.08) 85%,rgba(255,255,255,.22))!important}
+.item.cr{border-radius:22px!important}
+
+/* ---------- hero: deep glass with moving light ---------- */
+.hero2{background:radial-gradient(120% 140% at 100% 0%,rgba(124,140,255,.6),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,59,74,.42),transparent 60%),linear-gradient(135deg,rgba(80,86,118,.82),rgba(48,51,60,.85))!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.08),0 30px 70px -30px rgba(124,140,255,.75)!important;border:0!important}
+
+/* ---------- header + tab bar: liquid glass ---------- */
+.top{background:linear-gradient(180deg,rgba(52,55,63,.66),rgba(52,55,63,.44))!important;-webkit-backdrop-filter:blur(28px) saturate(190%)!important;backdrop-filter:blur(28px) saturate(190%)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.03)}
+.xbtn{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
+.nav{background:linear-gradient(180deg,rgba(86,90,104,.55),rgba(58,61,71,.62))!important;-webkit-backdrop-filter:blur(30px) saturate(200%)!important;backdrop-filter:blur(30px) saturate(200%)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px -16px rgba(0,0,0,.45)!important}
+.nav::before{left:0!important;transform:translate3d(var(--x,10px),0,0);transition:transform .6s var(--sp1),width .5s var(--sp2)!important;will-change:transform;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 20px -6px rgba(124,140,255,.7)!important}
+.nav.mv::before{animation:liquid .6s var(--out)}
+@keyframes liquid{30%{scale:1.22 .86}60%{scale:.96 1.05}100%{scale:1 1}}
+.nav button{transition:color .3s,transform .45s var(--sp1)!important}
+.nav button:active{transform:scale(.86)!important;transition-duration:.1s!important}
+.nav i{transition:transform .5s var(--sp1),filter .3s!important}
+.nav .on:not(.fab) i{transform:translateY(-2px) scale(1.14)!important}
+.nav .fab:active i{transform:scale(.88)}
+
+/* ---------- buttons: glossy glass top-light ---------- */
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.15),0 14px 30px -14px rgba(0,0,0,.35)!important;transition:transform .5s var(--sp1),filter .2s,box-shadow .3s!important}
+.btn.r{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 34px -12px rgba(255,59,74,.7)!important}
+.btn.g,a.btn[style*="25a244"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 34px -12px rgba(47,227,154,.6)!important}
+.btn.l{background:rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important}
+.btn:active{transform:scale(.95)!important;transition-duration:.12s!important}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,transparent 55%);pointer-events:none}
+.btn.l::before{opacity:.4}
+
+/* ---------- inputs: frosted ---------- */
+input,select,textarea{background-color:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important;transition:border-color .3s,box-shadow .4s var(--out),background-color .3s!important}
+input:focus,select:focus,textarea:focus{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 4px rgba(124,140,255,.2),0 0 30px -8px rgba(124,140,255,.7)!important}
+
+/* ---------- switches: iOS spring ---------- */
+.xs-sw i,.mxs i{transition:transform .55s var(--sp1),width .3s var(--sp2),left .55s var(--sp1)!important;box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.05)!important}
+.xs-sw,.mxs{transition:background .35s,box-shadow .35s!important}
+.chips span,.step{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .45s var(--sp1),background .3s,box-shadow .3s,color .3s!important}
+.pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.av{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px -8px rgba(124,140,255,.8)!important}
+.call{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;transition:transform .45s var(--sp1)!important}
+
+/* ---------- sheets: Apple modal glass, spring up, swipe down to close ---------- */
+.sheet-bg{background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(10px) saturate(140%)!important;backdrop-filter:blur(10px) saturate(140%)!important;animation:fadeIn .35s both}
+.sheet{background:linear-gradient(180deg,rgba(70,74,86,.9),rgba(48,51,59,.96))!important;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);border:1px solid rgba(255,255,255,.12)!important;border-bottom:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 -30px 80px -20px rgba(0,0,0,.45)!important;animation:sheetSpring .6s var(--sp2) both!important;overscroll-behavior:contain;will-change:transform}
+.sheet>*{overscroll-behavior:contain}
+@keyframes sheetSpring{from{transform:translate3d(0,100%,0)}to{transform:none}}
+.sheet-bg.out{animation:fadeOut .28s both!important}.sheet-bg.out .sheet{animation:sheetAway .28s cubic-bezier(.4,0,1,1) both!important}
+@keyframes sheetAway{to{transform:translate3d(0,100%,0)}}
+.sheet.drag{animation:none!important;transition:none!important}
+.sheet.snap{transition:transform .5s var(--sp1)!important}
+.sh-h{cursor:grab;touch-action:none}
+.sheet::before{width:40px!important;height:5px!important;border-radius:5px!important;background:rgba(255,255,255,.3)!important}
+@media(min-width:900px){.sheet{animation:sheetPop .5s var(--sp2) both!important}@keyframes sheetPop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}.sheet-bg.out .sheet{animation:fadeOut .2s both!important}}
+
+/* ---------- toast: Dynamic-Island style pop ---------- */
+#toast{background:rgba(70,74,84,.86)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important;backdrop-filter:blur(30px) saturate(180%)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 40px -12px rgba(0,0,0,.4)!important;transform:translate(-50%,24px) scale(.85)!important;transition:opacity .25s,transform .55s var(--sp1)!important;font-weight:600}
+#toast.show{transform:translate(-50%,0) scale(1)!important}
+
+/* ---------- motion polish ---------- */
+.item.in{animation-timing-function:var(--out)!important}
+.rv.rvin{transition:opacity .7s var(--out),transform .8s var(--sp2)!important}
+main{animation:pgIn10 .55s var(--out) both!important}
+@keyframes pgIn10{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+.hero2{animation:heroIn .8s var(--sp2) both!important}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,20px,0) scale(.96)}to{opacity:1;transform:none}}
+
+/* fallback for phones without blur support: a bit more solid so text stays readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav,.top,.sheet,#toast{background:rgba(54,57,65,.97)!important}}
+@media(prefers-reduced-motion:reduce){.bgfx i{animation:none!important}.nav.mv::before{animation:none}.sheet{animation:none!important}}
+/* ================================================================
+   v11 GRAPHITE GREY (Apple dark grey) + DESKTOP SIDEBAR LAYOUT
+   ================================================================ */
+:root{--bg:#2a2d34;--tx:#f5f6f9}
+html,body{background:#2a2d34!important}
+body::before{background:linear-gradient(180deg,#34373f 0%,#2a2d34 45%,#24272d 100%)!important}
+.bgfx i{opacity:.5}
+.card,.item,.stat,.lbc,.sc,.qi,.xs,.vcard,.vlive,.mxbox,.dts,.tile.has,.exd{
+ background:radial-gradient(120% 90% at var(--mx,30%) var(--my,0%),rgba(255,255,255,calc(.05 + .18*var(--ha))),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.05) 55%,rgba(255,255,255,.07))!important;
+ border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px -20px rgba(0,0,0,.45)!important}
+input,select,textarea{background-color:rgba(0,0,0,.14)!important;border-color:rgba(255,255,255,.14)!important}
+input:focus,select:focus,textarea:focus{background-color:rgba(0,0,0,.2)!important}
+option{background:#3a3d46}
+.btn.l{background:rgba(255,255,255,.09)!important}
+.chips span,.step{background:rgba(255,255,255,.07)!important}
+.sk{background:linear-gradient(100deg,rgba(255,255,255,.06) 20%,rgba(255,255,255,.13) 40%,rgba(255,255,255,.06) 60%)!important;background-size:220% 100%!important}
+.nav .fab i{box-shadow:0 0 0 5px #2c2f36,0 14px 30px -8px rgba(255,59,74,.7),0 0 24px rgba(255,59,74,.35)!important}
+.dn i{background:#33363e!important}
+.lg2-card{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05))!important}
+
+/* messages always on top of pop-ups (they were hidden behind them) */
+#toast{z-index:200!important}
+
+/* ---------------- DESKTOP / LAPTOP (1024px and wider) ---------------- */
+@media(min-width:1024px){
+ body{padding-bottom:40px!important}
+ .top{padding-left:24px!important;padding-right:24px!important}
+ .top img{height:40px!important}
+ main#m{max-width:1240px;margin:0 auto 0 max(272px,calc(272px + (100vw - 272px - 1240px)/2));padding:28px 36px 40px!important}
+ body.lgn main#m,body:has(#nav.hide) main#m{margin:0 auto!important;max-width:none;padding:0!important}
+ body:has(#nav.hide):not(.lgn) main#m{max-width:760px;padding:40px 24px!important}
+ /* bigger, easier-to-read content on computer screens */
+ main#m>*:not(.lg2){zoom:1.08}
+ /* side bar instead of the floating bottom bar */
+ .nav{top:88px!important;bottom:20px!important;left:20px!important;right:auto!important;width:232px;max-width:none!important;margin:0!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:4px;padding:12px!important;border-radius:26px!important}
+ .nav button{flex:0 0 auto!important;flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;min-height:52px!important;padding:0 16px!important;font-size:15px!important;font-weight:600;border-radius:16px!important;margin:0!important;cursor:pointer}
+ .nav i{font-size:22px!important}
+ .nav .on:not(.fab) i{transform:scale(1.08)!important}
+ @media(hover:hover){.nav button:not(.fab):not(.on):hover{background:rgba(255,255,255,.07);color:#fff!important}}
+ .nav .fab{order:-1;min-height:56px!important;margin:0 0 12px!important;background:linear-gradient(180deg,#ff5561,#e11d2e)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -12px rgba(255,59,74,.7)!important;font-weight:700!important}
+ .nav .fab i{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:22px!important}
+ .nav .fab i::after{display:none!important}
+ @media(hover:hover){.nav .fab:hover{filter:brightness(1.1)}}
+ .nav::before{top:0!important;bottom:auto!important;height:var(--h,52px)!important;transform:translate3d(var(--x,12px),var(--y,80px),0)!important;border-radius:16px!important}
+ .nav.mv::before{animation:liquidV .6s var(--out)!important}
+ @keyframes liquidV{30%{scale:.97 1.22}60%{scale:1.02 .95}100%{scale:1 1}}
+ .nav::after{content:"Zak Doors & Windows Expo\A Hall 2 · Stall DD7";white-space:pre-line;margin-top:auto;padding:14px 10px 4px;font-size:12px;line-height:1.5;color:var(--mu);border-top:1px solid rgba(255,255,255,.1)}
+ /* things that sat in the middle of the whole screen now sit in the middle of the content area */
+ #toast{bottom:32px!important;left:calc(50% + 136px)!important}
+ .dnav.dl{left:276px!important}.dnav.dr{right:20px!important}
+ .dnav.dc{left:calc(50% + 136px)!important}
+ .lbs{max-width:980px}
+ .hero2{padding:32px 32px!important}
+ .hero2 h2{font-size:34px!important}
+ .item.cr{padding:16px!important}
+ .sheet{max-width:820px!important}
+}
+@media(min-width:1500px){main#m>*:not(.lg2){zoom:1.12}.nav{width:248px}main#m{max-width:1360px;margin-left:max(290px,calc(290px + (100vw - 290px - 1360px)/2))}.dnav.dl{left:292px!important}}
+@media(min-width:1900px){main#m>*:not(.lg2){zoom:1.18}main#m{max-width:1500px;margin-left:max(290px,calc(290px + (100vw - 290px - 1500px)/2))}}
+@media(min-width:1024px) and (max-width:1399px){.lgrid{grid-template-columns:1fr 1fr!important}}
+/* ================================================================
+   v12 CALM / PROFESSIONAL: no glow, no moving lights, no shine.
+   Grey glass + smooth motion stay.
+   ================================================================ */
+.bgfx,body::after{display:none!important}
+body::before{background:linear-gradient(180deg,#31343b 0%,#2a2d34 50%,#26292f 100%)!important}
+/* cards: plain soft glass, no light spot under the finger */
+.card,.item,.stat,.lbc,.sc,.qi,.xs,.vcard,.vlive,.mxbox,.dts,.tile.has,.exd{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.045))!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 18px -10px rgba(0,0,0,.35)!important}
+.pressing{--ha:0}
+.card::before,.stat::before{display:none!important}
+/* home banner: calm, no colour blobs, no moving shine */
+.hero2{background:linear-gradient(135deg,#3d4252,#30333b)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 28px -16px rgba(0,0,0,.45)!important;border:1px solid rgba(255,255,255,.08)!important}
+.hero2::after,.hero2::before{display:none!important;animation:none!important}
+.hero2 h2 span{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+.hero2 small::before{animation:none!important;box-shadow:none!important}
+/* stats */
+.stat .ic{box-shadow:none!important;background:rgba(255,255,255,.07)!important}
+.stat::after{display:none!important}
+.stat b{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+/* buttons: solid, small shadow, no glow, no shine */
+.btn::before,.btn::after{display:none!important}
+.btn{box-shadow:0 2px 6px -2px rgba(0,0,0,.35)!important}
+.btn.r{background:#e5323f!important;border-color:transparent!important;box-shadow:0 2px 6px -2px rgba(0,0,0,.35)!important}
+.btn.g,a.btn[style*="25a244"]{background:#22c07f!important;border-color:transparent!important;color:#06231a!important;box-shadow:0 2px 6px -2px rgba(0,0,0,.35)!important}
+.btn.l{background:rgba(255,255,255,.08)!important;box-shadow:none!important}
+.rip{display:none!important}
+/* inputs: simple focus outline */
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(124,140,255,.25)!important}
+textarea.vlisten{box-shadow:0 0 0 3px rgba(255,59,74,.25)!important}
+/* small items */
+.av,.call,.pill,.chips span,.step{box-shadow:none!important}
+.chips input:checked+span,.step.on{background:#5b67e8!important;box-shadow:none!important}
+.mic.on{box-shadow:none!important;background:#e5323f!important}
+.dn{filter:none!important}
+.meter i{box-shadow:none!important}
+.lbc.t0{box-shadow:inset 0 0 0 1px rgba(247,199,90,.35)!important;background:linear-gradient(180deg,rgba(247,199,90,.08),rgba(255,255,255,.04))!important}
+/* switches */
+.xs.on,.mxbox.on{background:linear-gradient(180deg,rgba(47,227,154,.09),rgba(255,255,255,.04))!important;border-color:rgba(47,227,154,.3)!important;box-shadow:none!important}
+.xs.on .xs-ic,.xs em,.xs.on .xs-sw,.mxt input:checked+.mxs{box-shadow:none!important}
+.xs.on .xs-sw,.mxt input:checked+.mxs{background:#22c07f!important}
+/* tab bar / side bar */
+.nav{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px -12px rgba(0,0,0,.45)!important}
+.nav::before{background:rgba(255,255,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
+.nav .on i{filter:none!important}
+.nav .fab i{background:#e5323f!important;box-shadow:0 0 0 5px #2c2f36,0 4px 10px -2px rgba(0,0,0,.4)!important}
+.nav .fab i::after{display:none!important;animation:none!important}
+@media(min-width:1024px){.nav .fab{background:#e5323f!important;box-shadow:0 2px 6px -2px rgba(0,0,0,.35)!important}.nav .fab i{box-shadow:none!important}}
+/* login */
+.lg2-l{background:none!important}
+.lg2-card{box-shadow:0 20px 50px -24px rgba(0,0,0,.5)!important}
+.lg2-card #lgb{background:#e5323f!important;box-shadow:none!important}
 </style></head><body>
 <header class="top"><img id="lg" alt="SELMEX"><div class="who hide" id="who"></div><button class="xbtn hide" id="inst" title="Install app" onclick="installApp()">📲</button><button class="xbtn hide" id="lo" title="Sign out" aria-label="Sign out"><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></button></header>
 <main id="m"><div class="sp"></div></main><nav class="nav hide" id="nav"></nav><div id="toast"></div>
@@ -797,6 +1008,28 @@ const start=()=>{mo.observe(document.body,{childList:true,subtree:true})};
 if(document.body)start();else addEventListener("DOMContentLoaded",start);
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty("--px",(e.clientX-r.left)+"px");b.style.setProperty("--py",(e.clientY-r.top)+"px");b.classList.add("tap");setTimeout(()=>b.classList.remove("tap"),60)},{passive:true});
 let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const t=document.querySelector(".top");if(t)t.classList.toggle("sm",scrollY>24);tk=false})},{passive:true});
+})();
+</script>
+<script>/* ===== v10 motion: living background, glass light on touch, liquid tab bar, swipe-down sheets ===== */
+(()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const addBg=()=>{if(document.querySelector(".bgfx"))return;const d=document.createElement("div");d.className="bgfx";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i><i></i><i></i><i></i>";document.body.prepend(d)};
+if(document.body)addBg();else addEventListener("DOMContentLoaded",addBg);
+/* glass highlight follows the finger */
+const GL=".card,.item,.stat,.lbc,.sc,.qi,.xs,.mxbox,.vcard,.dts";let cur=null;
+const setP=(el,e)=>{const r=el.getBoundingClientRect();el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");el.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%")};
+document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(GL);if(!el||el.closest(".sheet"))return;cur=el;setP(el,e);el.classList.add("pressing")},{passive:true});
+const up=()=>{if(cur){const c=cur;setTimeout(()=>c.classList.remove("pressing"),90);cur=null}};
+["pointerup","pointercancel","pointerleave"].forEach(t=>document.addEventListener(t,up,{passive:true}));
+addEventListener("scroll",up,{passive:true});
+if(matchMedia("(hover:hover)").matches){let raf=0;document.addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const el=e.target.closest&&e.target.closest(GL);if(el)setP(el,e)})},{passive:true})}
+/* liquid stretch on the tab bar pill */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".nav button");if(!b||b.classList.contains("fab")||RM)return;const n=b.closest(".nav");n.classList.remove("mv");void n.offsetWidth;n.classList.add("mv");setTimeout(()=>n.classList.remove("mv"),650)});
+/* swipe down on a sheet header to close it (like iOS) */
+let sh=null,y0=0,dy=0,t0=0;
+document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".sh-h");if(!h||e.target.closest("button"))return;sh=h.closest(".sheet");if(!sh||innerWidth>=900){sh=null;return}y0=e.clientY;dy=0;t0=Date.now();sh.classList.remove("snap");sh.classList.add("drag");try{h.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener("pointermove",e=>{if(!sh)return;dy=Math.max(0,e.clientY-y0);const r=dy<0?dy/3:dy;sh.style.transform=`translate3d(0,${r}px,0)`},{passive:true});
+const end=()=>{if(!sh)return;const s=sh;sh=null;s.classList.remove("drag");const v=dy/Math.max(1,Date.now()-t0);if(dy>110||v>.6){s.classList.add("snap");s.style.transform="translate3d(0,100%,0)";setTimeout(()=>{if(window.closeSheet)closeSheet(true);document.body.style.overflow=""},260)}else{s.classList.add("snap");s.style.transform="";setTimeout(()=>s.classList.remove("snap"),520)}};
+document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
 })();
 </script>
 <script>
@@ -882,7 +1115,7 @@ const waNum=c=>{for(const v of[c.mobile,c.alternate_mobile])for(const p of Strin
 const fname=n=>{const w=String(n||"").replace(/\b(mr|mrs|ms|miss|dr|er|shri|smt|ca|adv)\b\.?/ig," ").trim().split(/\s+/)[0]||"";return w?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():"Sir/Madam"};
 const waLink=c=>"https://api.whatsapp.com/send?phone="+waNum(c)+"&text="+encodeURIComponent(`Hello ${fname(c.customer_name)},\n\nGreetings from SELMEX INDUSTRIES PVT. LTD.! We are importers and manufacturers of adhesive tapes and construction silicones.\n\nPlease save our number and share your requirements for Packaging & Bonding Solutions. We would be happy to assist you!\n\nWarm regards,\n*SELMEX INDUSTRIES PVT. LTD.*\nPackaging & Bonding Solutions`);
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const today=()=>new Date().toISOString().slice(0,10),isAdm=()=>me&&me.role==="admin";
+const ymdL=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),today=()=>ymdL(new Date()),isAdm=()=>me&&me.role==="admin";
 let GT=0,NAVL=[],LSAVE=null,me=null,imgs={front:null,back:null},ext={},L={uid:null,page:0},last="dash";
 $("#lg").src=LOGO;
 const toast=(t,bad)=>{const e=$("#toast");e.textContent=t;e.className="show"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(()=>e.className="",3500)};
@@ -892,11 +1125,11 @@ const HERO=`<div class="hero"><h2>Zak Doors &amp; Windows Expo</h2><p>SELMEX IND
 const cnts=c=>STAGES.slice(0,5).map(([v])=>c.filter(x=>nz(x.lead_status)===v).length);
 const pipe=a=>{const T=a.reduce((x,y)=>x+y,0),t=T||1;return `<div class="card"><h3 style="font-size:16px">Pipeline · ${T} customers</h3><div class="pipe">${a.map((n,i)=>`<i style="--w:${n/t*100}%;background:${COL[i]}"></i>`).join("")}</div><div class="lgd">${a.map((n,i)=>`<span style="--c:${COL[i]}"><s></s>${STAGES[i][1]} <b>${n}</b></span>`).join("")}</div></div>`};
 const greet=()=>{const h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",d=Math.ceil((new Date("2026-12-10T00:00")-new Date())/864e5);return `<div class="hero2"><small>${d>0?"⏳ "+d+" days to expo":d>-3?"🔥 Expo is live":"✅ Expo wrapped up"}</small>${isSA?"":`<button type="button" class="inst-h" onclick="installApp()">📲 Install app</button>`}<h2>${g},<br><span>${esc((me.full_name||"").split(" ")[0])}</span> 👋</h2><p>Zak Doors &amp; Windows Expo · Hall 2, Stall DD7 · Yashobhoomi, Delhi</p></div>`};
-function anim(){document.querySelectorAll("#m .item").forEach((e,i)=>{if(i<12){e.style.setProperty("--d",i);e.classList.add("in")}});requestAnimationFrame(()=>{const n=$("#nav"),a=n&&n.querySelector(".on:not(.fab)");if(a){n.style.setProperty("--x",a.offsetLeft+"px");n.style.setProperty("--w",a.offsetWidth+"px")}});[...document.querySelectorAll("#m .stat,#m .item,#m .lbc,#m .card")].slice(0,24).forEach((e,i)=>e.style.setProperty("--d",Math.min(i,14)));
+function anim(){document.querySelectorAll("#m .item").forEach((e,i)=>{if(i<12){e.style.setProperty("--d",i);e.classList.add("in")}});requestAnimationFrame(()=>{const n=$("#nav"),a=n&&n.querySelector(".on:not(.fab)");if(a){n.style.setProperty("--x",a.offsetLeft+"px");n.style.setProperty("--w",a.offsetWidth+"px");n.style.setProperty("--y",a.offsetTop+"px");n.style.setProperty("--h",a.offsetHeight+"px")}});[...document.querySelectorAll("#m .stat,#m .item,#m .lbc,#m .card")].slice(0,24).forEach((e,i)=>e.style.setProperty("--d",Math.min(i,14)));
   document.querySelectorAll("#m [data-n]").forEach(e=>{const n=+e.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
 let RL=[],RD=[];
-const rotBlob=(b,d)=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{const c=document.createElement("canvas"),q=((d%360)+360)%180;c.width=q?i.height:i.width;c.height=q?i.width:i.height;const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(d*Math.PI/180);x.drawImage(i,-i.width/2,-i.height/2);c.toBlob(r,"image/jpeg",.85)};i.src=u});
+const rotBlob=(b,d)=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);r(b)};i.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement("canvas"),q=((d%360)+360)%180;c.width=q?i.height:i.width;c.height=q?i.width:i.height;const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(d*Math.PI/180);x.drawImage(i,-i.width/2,-i.height/2);c.toBlob(r,"image/jpeg",.85)};i.src=u});
 const cardBlob=(b,d)=>new Promise(r=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{const a=d||0,q=(((a%360)+360)%180),w=i.width,h=i.height,k=Math.min(1,1200/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round((q?h:w)*k);c.height=Math.round((q?w:h)*k);const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(a*Math.PI/180);x.drawImage(i,-w*k/2,-h*k/2,w*k,h*k);c.toBlob(r,"image/jpeg",.72);URL.revokeObjectURL(u)};i.onerror=()=>{URL.revokeObjectURL(u);r(b)};i.src=u});
 document.addEventListener("click",async e=>{
   const z=e.target.closest(".thumbs img,.tile>img");if(z){const v=document.createElement("div");v.className="zoomv";v.innerHTML=`<img src="${z.src}">`;v.onclick=()=>v.remove();document.body.appendChild(v);return}
@@ -912,7 +1145,7 @@ ${c.mobile?`<div class="l"><i>📞</i><span>${esc(c.mobile)}${c.alternate_mobile
 <div class="l"><i>👤</i><span>${esc((c.expo_salespeople||{}).full_name||"—")} · 🗓️ ${fd(c.created_at)}</span></div>${(PMAP[c.id]||[]).map(p=>`<span class="pc">${PICO[p]||""} ${esc(p)}</span>`).join("")}
 ${c.requirements?`<div class="l"><i>📝</i><span>${esc(c.requirements)}</span></div>`:""}${c.remarks?`<div class="l"><i>💬</i><span class="clamp">${esc(c.remarks)}</span></div>`:""}
 <div class="act">${c.mobile?`<a class="btn g" href="tel:${esc(c.mobile)}">📞 Call</a>`:""}${waNum(c)?`<a class="btn" style="background:#25a244" href="${waLink(c)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}<button class="btn r" onclick="closeSheet(true);detail('${c.id}')">Open ›</button></div></div>`;
-function sheetList(t,list){openSheet(t,`<input class="sh-s" id="shs" placeholder="🔍 Search in this list…"><div class="sh-b" id="shl">${list.length?list.map(cardC).join(""):'<div class="sc">No customers here yet.</div>'}</div>`,list.length+" customer"+(list.length===1?"":"s"));const q=$("#shs");q.oninput=()=>{const v=q.value.toLowerCase();document.querySelectorAll("#shl .sc").forEach(e=>e.style.display=e.textContent.toLowerCase().includes(v)?"":"none")}}
+function sheetList(t,list){openSheet(t,`<input class="sh-s" id="shs" placeholder="Search in this list…"><div class="sh-b" id="shl">${list.length?list.map(cardC).join(""):'<div class="sc">No customers here yet.</div>'}</div>`,list.length+" customer"+(list.length===1?"":"s"));const q=$("#shs");q.oninput=()=>{const v=q.value.toLowerCase();document.querySelectorAll("#shl .sc").forEach(e=>e.style.display=e.textContent.toLowerCase().includes(v)?"":"none")}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b&&DRL[+b.dataset.d])DRL[+b.dataset.d]()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 function showInst(){const on=!isSA,w=$("#who");const b=$("#inst");if(b)b.classList.toggle("hide",!(on&&w&&!w.classList.contains("hide")));document.querySelectorAll(".inst-l").forEach(x=>x.classList.toggle("hide",!on))}
@@ -974,7 +1207,7 @@ async function makeQuoteImg(c,d){
 const dlBlob=(b,n)=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 function quoteMsg(c,no,total,days,by,ph){return `Hello ${fname(c.customer_name)},\n\nThank you for your interest in Selmex! 😊\n\nPlease find your quotation *${no}* for *${money(total)}* (incl. GST) attached.\n\nCall or message us anytime for any query. We'd love to work with you!\n\nWarm regards,\n${by}${ph?"\n"+ph:""}\n*SELMEX INDUSTRIES PVT. LTD.*`}
 const salesPh=()=>{const raw=String(me.mobile||me.phone||me.contact_number||"").trim();let d=raw.replace(/\D/g,"");if(d.length===12&&d.startsWith("91"))d=d.slice(2);else if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d.length===10?"+91 "+d.slice(0,5)+" "+d.slice(5):raw};
-async function loadMyPhone(session){try{const r=await sb.rpc("expo_my_phone");if(!r.error&&r.data){me.mobile=r.data;return}const q=await sb.from("profiles").select("phone").ilike("email",session.user.email).limit(1);if(!q.error&&q.data&&q.data[0]&&q.data[0].phone)me.mobile=q.data[0].phone}catch(_){}}
+async function loadMyPhone(session){try{const r=await sb.rpc("expo_my_phone");if(!r.error&&r.data&&(typeof r.data==="string"||typeof r.data==="number")){me.mobile=String(r.data);return}const q=await sb.from("profiles").select("phone").ilike("email",session.user.email).limit(1);if(!q.error&&q.data&&q.data[0]&&q.data[0].phone)me.mobile=q.data[0].phone}catch(_){}}
 let QI=null;const canShareFiles=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.png",{type:"image/png"})]}))}catch(_){return false}};
 const isMob=()=>/android|iphone|ipad|ipod/i.test(navigator.userAgent)||isIOS;
 async function genQuote(){const c=QC,d=readQ();if(!d)return;const b=document.querySelector(".qbar .btn"),old=b.textContent;b.disabled=true;b.textContent="Creating…";
@@ -985,9 +1218,9 @@ async function genQuote(){const c=QC,d=readQ();if(!d)return;const b=document.que
     showQuoteResult()}
   catch(e){toast("Could not create the quotation: "+(e.message||e),1);b.disabled=false;b.textContent=old}}
 function showQuoteResult(){const c=QC,mob=canShareFiles(),nm=esc(c.customer_name||"the customer");openSheet("✅ Quotation ready",`<div class="sh-b"><div class="qimg"><img src="${QI.url}" alt="Quotation"></div><div class="sc">${mob?`<div class="l"><i>1️⃣</i><span>Tap <b>Send on WhatsApp</b>.${QI.num?" The number <b>+"+QI.num+"</b> is copied for you.":""}</span></div><div class="l"><i>2️⃣</i><span>Choose <b>WhatsApp</b>, tap 🔍 search, <b>paste the number</b>, pick <b>${nm}</b> and press <b>Send</b>. The image and the message go together.</span></div>`:`<div class="l"><i>1️⃣</i><span>Click <b>Send on WhatsApp</b>. WhatsApp opens in the chat${QI.num?" of <b>+"+QI.num+"</b>":""} with the message typed. The image is copied.</span></div><div class="l"><i>2️⃣</i><span>Press <b>Ctrl+V</b>, then press <b>Enter</b>.</span></div>`}</div></div><div class="qbar"><button type="button" class="btn g" data-qs="wa">📤 Send on WhatsApp</button><button type="button" class="btn l" data-qs="dl">⬇️ Save image</button><button type="button" class="btn l" data-qs="ed">✏️ Edit</button></div>`,esc(c.company_name||c.customer_name||""))}
-async function markSent(){if(!QI||QI.sent)return;QI.sent=true;const c=QC,st=nz(c.lead_status),o={remarks:(c.remarks?c.remarks+"\n":"")+`[${fd(new Date())} · Quotation Given] ${QI.no} · ${money(QI.total)}`};if(st==="Interested"||!st)o.lead_status="Quotation Sent";if(!c.next_followup_date){const f=new Date(Date.now()+3*864e5);o.next_followup_date=f.toISOString().slice(0,10)}
+async function markSent(){if(!QI||QI.sent)return;QI.sent=true;try{const{data:_r}=await sb.from("expo_customers").select("remarks").eq("id",QC.id).single();if(_r)QC.remarks=_r.remarks}catch(_){}const c=QC,st=nz(c.lead_status),o={remarks:(c.remarks?c.remarks+"\n":"")+`[${fd(new Date())} · Quotation Given] ${QI.no} · ${money(QI.total)}`};if(st==="Interested"||!st)o.lead_status="Quotation Sent";if(!c.next_followup_date){const f=new Date(Date.now()+3*864e5);o.next_followup_date=ymdL(f)}
   if(QI.d){const it=QI.d.items.map(x=>({n:x.n,q:+x.q,u:x.u,r:+x.r,g:+x.g||0})),sub=it.reduce((a,x)=>a+x.q*x.r,0),h=await sb.from("expo_quotations").insert({customer_id:c.id,quote_no:QI.no,items:it,subtotal:sub,gst:QI.total-sub,total:QI.total,valid_days:QI.d.days,prepared_by:me.full_name,prepared_phone:QI.d.ph||null});if(h.error)toast("Quotation history not saved: "+h.error.message,1)}
-  const{error}=await sb.from("expo_customers").update(o).eq("id",c.id);if(error){QI.sent=false;toast(error.message,1)}else{Object.assign(c,o);DC.delete(c.id);detail(c.id)}}
+  const{error}=await sb.from("expo_customers").update(o).eq("id",c.id);if(error){QI.sent=false;toast(error.message,1)}else{Object.assign(c,o);DC.delete(c.id);if(window.__cur===c.id)detail(c.id)}}
 let QH=[],QHC=null;
 async function quoteHistory(c){QHC=c;openSheet("📂 Quotations sent",'<div class="sh-b"><div class="sk"></div><div class="sk s"></div></div>',esc(c.company_name||c.customer_name||""));
   const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).not("quote_no","like","PI-%").order("created_at",{ascending:false});const b=document.querySelector(".sheet .sh-b");if(!b)return;
@@ -1103,12 +1336,12 @@ const sampleTo=()=>"918307893824";
 function sampleText(c,pr,note){return `🧪 *SAMPLE REQUEST*\nRequested by: *${me.full_name}*${salesPh()?" ("+salesPh()+")":""}\nDate: ${ft(new Date())}\n\n*Customer:* ${c.customer_name||"-"}${c.designation?" ("+c.designation+")":""}\n*Company:* ${c.company_name||"-"}\n*Mobile:* ${fmtPh(waNum(c)||c.mobile)||"-"}${c.email?"\n*Email:* "+c.email:""}\n*Address:* ${[c.address,c.city,c.state].filter(Boolean).join(", ")||"-"}\n\n*Products:*\n${pr.length?pr.map((p,i)=>(i+1)+". "+p).join("\n"):"-"}${note?"\n\n*Note:* "+note:""}`}
 async function quoteLatest(c,btn){const t=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Opening…"}
   try{const{data,error}=await sb.from("expo_quotations").select("*").eq("customer_id",c.id).not("quote_no","like","PI-%").order("created_at",{ascending:false}).limit(1);if(error)throw error;const r=(data||[])[0];if(!r){toast("No quotation sent yet",1);return}
-    const q=await makeQuoteImg(c,{items:r.items,days:r.valid_days,ph:r.prepared_phone||"",by:r.prepared_by,no:r.quote_no,date:r.created_at});QC=c;const fn="Quotation_"+(c.company_name||c.customer_name||"Customer").replace(/[^A-Za-z0-9]+/g,"_")+"_"+q.no+".png";
+    const q=await makeQuoteImg(c,{items:r.items,days:r.valid_days,ph:r.prepared_phone||"",by:r.prepared_by,no:r.quote_no,date:r.created_at});QC=c;QM="q";const fn="Quotation_"+(c.company_name||c.customer_name||"Customer").replace(/[^A-Za-z0-9]+/g,"_")+"_"+q.no+".png";
     QI={...q,fn,msg:quoteMsg(c,q.no,q.total,r.valid_days,r.prepared_by||me.full_name,r.prepared_phone||""),num:waNum(c),url:URL.createObjectURL(q.blob),sent:true,d:null};showQuoteResult()}
   catch(err){toast("Could not open: "+(err.message||err),1)}
   if(btn){btn.disabled=false;btn.textContent=t}}
 document.addEventListener("click",e=>{const q=e.target.closest("[data-qs]");if(!q)return;const m=q.dataset.qs;
-  if(m==="gen")return QM==="pi"?genPI():genQuote();if(m==="ed")return quoteBuilder(QC,null,true);if(!QI)return;
+  if(m==="gen")return QM==="pi"?genPI():genQuote();if(m==="ed"){QM="q";return quoteBuilder(QC,null,true)}if(!QI)return;
   const num=QI.num?"+"+QI.num:"",cp=()=>{if(!num)return false;try{navigator.clipboard.writeText(num).catch(()=>{});return true}catch(_){return false}};
   if(m==="dl"){dlBlob(QI.blob,QI.fn);return toast("Image saved ✓")}
   const chat="https://api.whatsapp.com/send?"+(QI.num?"phone="+QI.num+"&":"")+"text="+encodeURIComponent(QI.msg),mob=isMob(),f=new File([QI.blob],QI.fn,{type:"image/png"});
@@ -1146,10 +1379,10 @@ async function out(){GT++;await sb.auth.signOut();me=null;login()}
 function go(p){last=p;GT++;NAVL=[];window.__cur=null;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));M(spin);({dash,up,cus,fu,lb,adm,all})[p]()}
 
 async function dash(){const gt=GT;
-  const{data:c=[]}=await sb.from("expo_customers").select("id,customer_name,company_name,city,mobile,lead_status,next_followup_date,card_image_path,created_at,updated_at").eq("salesperson_id",me.id).order("created_at",{ascending:false});
+  let{data:c,error:_e}=await sb.from("expo_customers").select("id,customer_name,company_name,city,mobile,lead_status,next_followup_date,card_image_path,created_at,updated_at").eq("salesperson_id",me.id).order("created_at",{ascending:false});c=c||[];if(_e&&gt===GT)toast("Could not load: "+_e.message,1);
   const pend=c.filter(x=>x.next_followup_date&&x.next_followup_date<=today()&&!["Converted","Not Interested"].includes(x.lead_status)).length,n=s=>c.filter(x=>x.lead_status===s).length;
   if(gt!==GT)return;M(`${greet()}<div class="grid">${cnts(c).map((n,i)=>stat(STAGES[i][1],n)).join("")}</div>
-  <button class="btn r w" onclick="go('up')" style="font-size:18px;min-height:58px">📷 Scan Visiting Card</button><button class="btn g w" onclick="EXPO=true;go('cus')">🎪 My Expo leads</button><div class="sec">Recent cards</div>${c.slice(0,5).map(row).join("")||'<div class="card">No visitors yet. Tap Scan to add the first one.</div>'}`)}
+  <button class="btn r w" onclick="go('up')" style="font-size:18px;min-height:58px">📷 Scan Visiting Card</button><button class="btn g w" onclick="EXPO=true;go('cus')">🎪 My Expo leads</button><div class="sec">Recent cards</div>${c.length?`<div class="lgrid">${c.slice(0,6).map(row).join("")}</div>`:""}${c.length?"":'<div class="card">No visitors yet. Tap Scan to add the first one.</div>'}`)}
 
 function tile(s,t,sub){const f=imgs[s];return `<div class="tile ${f?"has":""}" id="t-${s}">${f?`<img src="${f.url}"><div class="ov">`:`<div style="font-size:34px">${s==="front"?"🪪":"🔄"}</div><h4>${t}</h4><small>${sub}</small><div>`}${f?`<button type="button" class="mini" data-trot="-90" data-ts="${s}">↺</button><button type="button" class="mini" data-trot="90" data-ts="${s}">↻</button>`:""}<label class="mini o">📷 ${f?"Retake":"Camera"}<input type="file" accept="image/*" capture="environment" data-s="${s}"></label><label class="mini">🖼 Gallery<input type="file" accept="image/*" data-s="${s}"></label></div></div>`}
 function up(){imgs={front:null,back:null};ext={};PRE=null;
@@ -1175,10 +1408,10 @@ function readNow(list){const key=list.map(x=>x.url).join("|");if(PRE&&PRE.key===
     return r.json()})();
   p.catch(()=>{});PRE={key,p};return p}
 function preRead(){if(!imgs.front)return;clearTimeout(preRead.t);preRead.t=setTimeout(()=>{if(imgs.front)readNow([imgs.front,imgs.back].filter(Boolean))},600)}
-async function extract(){const st=$("#st"),bt=$("#ex");clearTimeout(preRead.t);st.style.color="var(--navy)";bt.disabled=true;
+async function extract(){const st=$("#st"),bt=$("#ex"),gt0=GT;clearTimeout(preRead.t);st.style.color="var(--navy)";bt.disabled=true;
   const msgs=["📤 Sending photo…","🔍 Reading the card…","✍️ Filling the details…","⏳ Almost done…"];let n=0;st.textContent=msgs[0];const tk=setInterval(()=>{n=Math.min(n+1,msgs.length-1);if($("#st"))st.textContent=msgs[n]},1500);
   try{const list=[imgs.front,imgs.back].filter(Boolean);let res;try{res=await readNow(list)}catch(e){PRE=null;res=await readNow(list)}
-    ext=res;clearInterval(tk);verify()}
+    clearInterval(tk);if(gt0!==GT||!$("#t-front"))return;ext=res&&typeof res==="object"?res:{};verify()}
   catch(e){clearInterval(tk);PRE=null;st.style.color="var(--red)";st.innerHTML=`${esc(e.message)}. Retake the photo or <a href="#" onclick="ext={};verify();return false">enter details manually</a>.`;bt.disabled=false}}
 
 function form(c,pr){const mx=c.met_at_expo!=null?!!c.met_at_expo:c.created_at?inExpo(c.created_at):today()<=EXPO_TAG_UNTIL;return `<div class="mxbox${mx?" on":""}" id="mxbox"><label class="mxt"><span class="mxi">🎪</span><span class="mxx"><b>Met at Expo</b><small>Expo ${dS(EXPO_DEF[0])} – ${dS(EXPO_DEF[1])} · turn on even if you add the customer later</small></span><input type="checkbox" id="mex" ${mx?"checked":""} onchange="this.closest('.mxbox').classList.toggle('on',this.checked);const d=document.getElementById('mexd');if(d)d.disabled=!this.checked"><span class="mxs"><i></i></span></label><div class="mxd"><span>📅 Met on</span><input type="date" id="mexd" value="${exDefDay(c)}" ${mx?"":"disabled"}></div></div><div class="f2">${FIELDS.map(([k,l])=>k==="industry"?`<div><label>${l}</label><select data-k="industry"><option value="">Select…</option>${INDUSTRIES.map(i=>`<option ${i===normInd(c.industry)?"selected":""}>${i}</option>`).join("")}</select></div>`:`<div class="fl${k==="company_name"?" req":""}"><input data-k="${k}" value="${esc(c[k])}" placeholder=" "><label>${l}</label></div>`).join("")}</div>
@@ -1193,8 +1426,6 @@ async function verify(){ext.industry=normInd(ext.industry)||null;
   const th=await Promise.all([imgs.front,imgs.back].filter(Boolean).map((x,i)=>rotUrl(x.url,(ext.rotations||[])[i]))),pp=(Array.isArray(ext.products)?ext.products:[]).filter(p=>PRODUCTS.includes(p));
   RL=[imgs.front,imgs.back].filter(Boolean);RD=RL.map((_,i)=>(((+(ext.rotations||[])[i]||0)%360)+360)%360);
   M(`<div class="card"><h3>Check &amp; Confirm</h3><div class="thumbs">${th.map((u,i)=>`<div class="th" data-i="${i}"><img src="${u}" alt="card"><div class="tb"><button type="button" data-rot="-90" title="Rotate left">↺</button><button type="button" data-rot="90" title="Rotate right">↻</button></div></div>`).join("")}</div><div id="dp"></div>${form(ext,pp)}<button class="btn g w" id="sv">✅ Confirm &amp; Save</button><button class="btn l w" onclick="go('up')">Cancel</button></div>`);
-  const{data:n}=await sb.rpc("expo_check_duplicate",{p_mobile:ext.mobile||"",p_email:ext.email||"",p_company:ext.company_name||""});
-  if(n>0)$("#dp").innerHTML=`<div class="warn">⚠️ Possible duplicate: this mobile, email or company already exists in the Expo database. Management will review it. You can still save.</div>`;
   $("#sv").onclick=async()=>{const v=read(),bt=$("#sv");if(!needCo(v))return;bt.disabled=true;const P={};
     const{data,error}=await sbw(x=>sb.from("expo_customers").insert(x).select("id").single(),{...v,card_image_path:null,card_back_path:null});
     if(error){toast(error.message,1);bt.disabled=false;return}
@@ -1203,7 +1434,8 @@ async function verify(){ext.industry=normInd(ext.industry)||null;
     catch(e){toast("Customer saved, but the card photo could not be uploaded: "+(e.message||e),1)}
     const p=prods();if(p.length)await sb.from("expo_customer_products").insert(p.map(x=>({customer_id:data.id,product:x})));
     if(v.next_followup_date)await sb.from("expo_followups").insert({customer_id:data.id,due_date:v.next_followup_date,note:v.remarks});
-    toast("Saved ✓ Customer added");go(isAdm()?"all":"cus")}}
+    toast("Saved ✓ Customer added");go(isAdm()?"all":"cus")};
+  sb.rpc("expo_check_duplicate",{p_mobile:ext.mobile||"",p_email:ext.email||"",p_company:ext.company_name||""}).then(({data:n})=>{const dp=$("#dp");if(n>0&&dp)dp.innerHTML=`<div class="warn">⚠️ Possible duplicate: this mobile, email or company already exists in the Expo database. Management will review it. You can still save.</div>`},()=>{});}
 
 function cus(){L={uid:me.id,page:0};listUI()}
 function all(){L={uid:null,page:0};listUI(true)}
@@ -1236,13 +1468,13 @@ function exBind(){const re=()=>{L.page=0;load(true)},sv=()=>{try{localStorage.se
   $("#exto").onchange=e=>{if(!e.target.value)return;EXD[1]=e.target.value;sv();exPaint();re()};
   $("#exr").onclick=()=>{EXD=[...EXPO_DEF];sv();exPaint();re();toast("Expo dates restored ✓")}}
 const LC=new Map();
-async function load(reset){const el=$("#ls"),tk=(load.tk=(load.tk||0)+1),gv=$("#gv").value,key=[L.uid||"",gv,$("#q").value,$("#fs").value,EXPO?"x"+EXD.join("~"):""].join("|");
+async function load(reset){if(!$("#ls")||!$("#gv"))return;const el=$("#ls"),tk=(load.tk=(load.tk||0)+1),gv=$("#gv").value,key=[L.uid||"",gv,$("#q").value,$("#fs").value,EXPO?"x"+EXD.join("~"):""].join("|");
   if(reset){const h=LC.get(key);if(h){el.innerHTML=h.html;NAVL=[...h.navl]}else el.innerHTML=spin}
   let q=sb.from("expo_customers").select("id,customer_name,company_name,mobile,lead_status,city,created_at,updated_at,expo_salespeople(full_name)",{count:"exact"}).order("created_at",{ascending:false});
   q=gv?q.limit(1000):q.range(L.page*20,L.page*20+19);
   if(L.uid)q=q.eq("salesperson_id",L.uid);q=expoQ(q);const s=($("#q").value||"").replace(/[,()%]/g,""),f=$("#fs").value;
   if(s)q=q.or(`customer_name.ilike.%${s}%,company_name.ilike.%${s}%,mobile.ilike.%${s}%`);if(f)q=f==="Interested"?q.in("lead_status",["New","Interested"]):q.eq("lead_status",f);
-  const{data=[],count,error:qe}=await q;if(tk!==load.tk||!el.isConnected)return;if(qe&&EXPO&&EXCOL&&/met_at_expo/.test(qe.message)){EXCOL=false;return load(reset)}exPaint(count);LSAVE={q:$("#q").value,fs:f,gv};if(reset)el.innerHTML="";el.querySelector("#mr")?.remove();
+  let{data,count,error:qe}=await q;if(tk!==load.tk||!el.isConnected)return;if(qe&&EXPO&&EXCOL&&/met_at_expo/.test(qe.message)){EXCOL=false;return load(reset)}if(qe){el.innerHTML=`<div class="card">Could not load customers: ${esc(qe.message)}</div>`;return}data=data||[];count=count||0;exPaint(count);LSAVE={q:$("#q").value,fs:f,gv};if(reset)el.innerHTML="";el.querySelector("#mr")?.remove();
   const done=()=>{if(reset&&L.page===0){LC.set(key,{html:el.innerHTML,navl:[...NAVL]});if(LC.size>12)LC.delete(LC.keys().next().value)}};
   if(gv){const nm=c=>(c.company_name||c.customer_name||"").toLowerCase(),srt=(x,y)=>nm(x).localeCompare(nm(y)),G=new Map();
     data.forEach(c=>{const k=gv==="s"?(c.expo_salespeople?.full_name||"Unassigned"):nz(c.lead_status||"Interested");(G.get(k)||G.set(k,[]).get(k)).push(c)});
@@ -1252,9 +1484,9 @@ async function load(reset){const el=$("#ls"),tk=(load.tk=(load.tk||0)+1),gv=$("#
   if(reset)NAVL=[];data.forEach(c=>NAVL.push(c.id));el.insertAdjacentHTML("beforeend",data.map(row).join("")||(reset?'<div class="card">No customers found.</div>':""));
   if((L.page+1)*20<count)el.insertAdjacentHTML("beforeend",`<button class="btn l w" id="mr">Load more (${count-(L.page+1)*20})</button>`),$("#mr").onclick=()=>{L.page++;load(false)}
   done()}
-async function csv(){const{data=[]}=await expoQ(sb.from("expo_customers").select("*,expo_salespeople(full_name)")).order("created_at").limit(5000);if(!data.length)return toast("Nothing to export",1);
+async function csv(){let{data,error:_e}=await expoQ(sb.from("expo_customers").select("*,expo_salespeople(full_name)")).order("created_at").limit(5000);if(_e)return toast("Could not export: "+_e.message,1);data=data||[];if(!data.length)return toast("Nothing to export",1);
   const rows=data.map(r=>{const{expo_salespeople:s,...o}=r;return{salesperson:s?.full_name,...o}}),k=Object.keys(rows[0]),q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k.join(","),...rows.map(r=>k.map(x=>q(r[x])).join(","))].join("\n")],{type:"text/csv"}));a.download=EXPO?"selmex_expo_leads_10-12_Dec.csv":"selmex_expo_customers.csv";a.click()}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k.join(","),...rows.map(r=>k.map(x=>q(r[x])).join(","))].join("\n")],{type:"text/csv"}));a.download=EXPO?"selmex_expo_leads_10-12_Dec.csv":"selmex_expo_customers.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 const SGC=new Map();async function signed(p){if(!p)return"";const h=SGC.get(p);if(h&&h.t>Date.now())return h.u;const{data}=await sb.storage.from("expo-cards").createSignedUrl(p,300);const u=data?.signedUrl||"";if(u)SGC.set(p,{u,t:Date.now()+240000});return u}
 function backFromDetail(){window.__cur=null;
@@ -1309,12 +1541,12 @@ async function renderDetail(id,c,p){window.__dirty=false;const wa=waNum(c),idx=S
     if(ok){const{data:c2}=await sb.from("expo_customers").select("*,expo_salespeople(full_name)").eq("id",id).single();QM="q";quoteBuilder(c2||c,prods())}
     b.disabled=false;b.textContent=t}}
 
-async function fu(){const gt=GT;const{data=[]}=await sb.from("expo_customers").select("id,customer_name,company_name,city,mobile,lead_status,next_followup_date,created_at,updated_at").eq("salesperson_id",me.id).not("next_followup_date","is",null).order("next_followup_date"),t=today();
-  const g=(h,a,c)=>a.length?`<div class="sec ${c||""}">${h} · ${a.length}</div>${a.map(x=>row(x)).join("")}`:"";
+async function fu(){const gt=GT;let{data,error:_e}=await sb.from("expo_customers").select("id,customer_name,company_name,city,mobile,lead_status,next_followup_date,created_at,updated_at").eq("salesperson_id",me.id).not("next_followup_date","is",null).order("next_followup_date"),t=today();data=data||[];if(_e&&gt===GT)toast("Could not load: "+_e.message,1);
+  const g=(h,a,c)=>a.length?`<div class="sec ${c||""}">${h} · ${a.length}</div><div class="lgrid">${a.map(x=>row(x)).join("")}</div>`:"";
   if(gt!==GT)return;M(`<h3>📅 My Follow-ups</h3>${g("Overdue",data.filter(x=>x.next_followup_date<t),"red")}${g("Today",data.filter(x=>x.next_followup_date===t))}${g("Upcoming",data.filter(x=>x.next_followup_date>t))}${data.length?"":'<div class="card">No follow-ups scheduled.</div>'}`)}
 
 const PTS={cust:1,lead:1,won:3};
-async function lb(){const gt=GT;const[{data:_d=[]},_sp]=await Promise.all([sb.rpc("expo_leaderboard"),isAdm()?sb.from("expo_salespeople").select("id,full_name"):Promise.resolve({data:[]})]);let data=_d;
+async function lb(){const gt=GT;const[{data:_d},_sp]=await Promise.all([sb.rpc("expo_leaderboard"),isAdm()?sb.from("expo_salespeople").select("id,full_name"):Promise.resolve({data:[]})]);let data=_d||[];
   const ORD=["nitish","hanumant","manjeet","preeti"],pos=n=>{const i=ORD.findIndex(k=>String(n).toLowerCase().includes(k));return i<0?99:i},md=["🥇","🥈","🥉"];
   data=data.filter(r=>pos(r.full_name)<99).map(r=>({...r,total:+r.total||0,interested:+r.interested||0,converted:+r.converted||0})).map(r=>({...r,pts:r.total*PTS.cust+r.interested*PTS.lead+r.converted*PTS.won}));
   data.sort((x,y)=>y.pts-x.pts||y.converted-x.converted||y.total-x.total||pos(x.full_name)-pos(y.full_name));
@@ -1322,16 +1554,16 @@ async function lb(){const gt=GT;const[{data:_d=[]},_sp]=await Promise.all([sb.rp
   (_sp.data||[]).forEach(x=>ids[x.full_name]=x.id);
   window.__lbOpen=n=>{const id=ids[n];if(!id)return;last="sp";NAVL=[];L={uid:id,page:0,title:n,name:n};listUI(true)};
   if(gt!==GT)return;M(`<div class="lbs"><h3 class="lbt">🏆 Sales Leaderboard</h3><p class="lbsub">Ranked by points · ${PTS.cust} per customer · ${PTS.lead} per active lead · ${PTS.won} per order won${isAdm()?" · tap a name to see their customers":""}</p>${data.map((r,i)=>`<div class="lbc t${Math.min(i,3)} ${r.full_name===me.full_name?"me":""} ${isAdm()&&ids[r.full_name]?"clk":""}" ${isAdm()&&ids[r.full_name]?`onclick="__lbOpen(decodeURIComponent('${encodeURIComponent(r.full_name)}'))"`:""}><div class="pos">${md[i]||i+1}</div><div class="av">${esc(r.full_name.charAt(0).toUpperCase())}</div><div class="mid"><b>${esc(r.full_name)}${r.full_name===me.full_name?" (you)":""}</b><small>${r.pts} points</small><div class="meter"><i style="width:${Math.max(4,r.pts/mx*100)}%"></i></div></div><div class="st3"><div><b>${r.total}</b>Customers</div><div><b>${r.interested}</b>Active leads</div><div><b>${r.converted}</b>Orders won</div></div></div>`).join("")||'<div class="card">No data yet.</div>'}</div>`)}
-async function adm(){const gt=GT;DRL.length=0;const[{data:c0=[]},{data:pr0=[]},{data:l0=[]},{data:sp=[]}]=await Promise.all([sb.from("expo_customers").select("id,salesperson_id,lead_status,city,industry,next_followup_date,customer_name,company_name,designation,mobile,alternate_mobile,email,address,requirements,remarks,created_at,updated_at,expo_salespeople(full_name)"),sb.from("expo_customer_products").select("customer_id,product"),sb.rpc("expo_leaderboard"),sb.from("expo_salespeople").select("id").eq("show_on_leaderboard",true)]);
-  const ok=new Set(sp.map(x=>x.id)),c=c0.filter(x=>ok.has(x.salesperson_id)),cid=new Set(c.map(x=>x.id)),pr=pr0.filter(x=>cid.has(x.customer_id)),LBO=["nitish","hanumant","manjeet","preeti"],l=l0.filter(r=>LBO.some(k=>String(r.full_name).toLowerCase().includes(k)));
+async function adm(){const gt=GT;DRL.length=0;let[{data:c0,error:_e},{data:pr0},{data:l0},{data:sp}]=await Promise.all([sb.from("expo_customers").select("id,salesperson_id,lead_status,city,industry,next_followup_date,customer_name,company_name,designation,mobile,alternate_mobile,email,address,requirements,remarks,created_at,updated_at,expo_salespeople(full_name)"),sb.from("expo_customer_products").select("customer_id,product"),sb.rpc("expo_leaderboard"),sb.from("expo_salespeople").select("id").eq("show_on_leaderboard",true)]);
+  c0=c0||[];pr0=pr0||[];l0=l0||[];sp=sp||[];if(_e&&gt===GT)toast("Could not load: "+_e.message,1);const ok=new Set(sp.map(x=>x.id)),c=c0.filter(x=>ok.has(x.salesperson_id)),cid=new Set(c.map(x=>x.id)),pr=pr0.filter(x=>cid.has(x.customer_id)),LBO=["nitish","hanumant","manjeet","preeti"],l=l0.filter(r=>LBO.some(k=>String(r.full_name).toLowerCase().includes(k)));
   const cnt=(a,f)=>Object.entries(a.reduce((o,x)=>{const k=f(x)||"Not specified";o[k]=(o[k]||0)+1;return o},{})).sort((a,b)=>b[1]-a[1]),
   box=(t,r,n=6,pk,lbl)=>{const S=r.reduce((a,x)=>a+x[1],0),T=S||1,PAL=["#4f46e5","#7c3aed","#f59e0b","#ec4899","#0ea5e9"];let acc=0;
     const seg=S?r.map((x,i)=>{const p=x[1]/T*100,c=PAL[i]||"#94a3b8",q=`${c} ${acc.toFixed(2)}% ${(acc+p).toFixed(2)}%`;acc+=p;return q}).join(","):"#e6eaf3 0 100%",
     bar=(x,i)=>`<div class="rk" style="--c:${PAL[i]||"#94a3b8"}"${pk?` data-d="${DRL.push(()=>sheetList(lbl+": "+x[0],pk(x[0])))-1}"`:""}><span class="dt"></span><span class="nm">${esc(x[0])}</span><b>${x[1]}</b><u>›</u></div>`;
     return `<div class="card"><div class="bhd"><div><h3>${t}</h3><span class="cap">${S} ${lbl==="Product"?"product selections":S===1?"customer":"customers"}</span></div><div class="dn" style="background:conic-gradient(${seg})"><i>${S}</i></div></div>${r.slice(0,n).map((x,i)=>bar(x,i)).join("")||"<small>No data yet</small>"}${r.length>n?`<div class="hide">${r.slice(n).map((x,i)=>bar(x,i+n)).join("")}</div><button class="btn l w" style="min-height:42px" onclick="const d=this.previousElementSibling;d.classList.toggle('hide');this.textContent=d.classList.contains('hide')?'Show all (${r.length})':'Show less'">Show all (${r.length})</button>`:""}</div>`},
-  PMAP=pr.reduce((o,p)=>((o[p.customer_id]=o[p.customer_id]||[]).push(p.product),o),{}),
+  _PM=pr.reduce((o,p)=>((o[p.customer_id]=o[p.customer_id]||[]).push(p.product),o),{}),
   city=x=>(x.city||"").trim().toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
-  if(gt!==GT)return;M(`${greet()}<div class="grid">${cnts(c).map((n,i)=>stat(STAGES[i][1],n,DRL.push(()=>sheetList(STAGES[i][1],c.filter(x=>nz(x.lead_status)===STAGES[i][0])))-1)).join("")}</div>
+  if(gt!==GT)return;PMAP=_PM;M(`${greet()}<div class="grid">${cnts(c).map((n,i)=>stat(STAGES[i][1],n,DRL.push(()=>sheetList(STAGES[i][1],c.filter(x=>nz(x.lead_status)===STAGES[i][0])))-1)).join("")}</div>
   <p style="font-size:13px;margin:2px 4px 12px">👆 Tap any stage, bar, city, product or salesperson to see company details.</p>
   <div class="cols">${box("Salesperson-wise customers",l.map(r=>[r.full_name,r.total]),6,n=>c.filter(x=>(x.expo_salespeople||{}).full_name===n),"Salesperson")}${box("Product-wise interest",cnt(pr,x=>x.product),6,n=>{const s=new Set(pr.filter(p=>p.product===n).map(p=>p.customer_id));return c.filter(x=>s.has(x.id))},"Product")}${box("Industry-wise",cnt(c,x=>normInd(x.industry)),6,n=>c.filter(x=>(normInd(x.industry)||"Not specified")===n),"Industry")}${box("City-wise",cnt(c,city),6,n=>c.filter(x=>(city(x)||"Not specified")===n),"City")}</div>`)}
 
